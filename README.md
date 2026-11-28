@@ -4,6 +4,8 @@ REST API for monitoring market prices of basic goods in the Philippines. Users r
 
 **Live**: <https://bantay-presyo-api.onrender.com> · [API Docs](https://bantay-presyo-api.onrender.com/docs) · [Health](https://bantay-presyo-api.onrender.com/up)
 
+![Live landing page](docs/screenshot-landing.png)
+
 ![API docs](docs/screenshot-docs.png)
 
 ## Stack
