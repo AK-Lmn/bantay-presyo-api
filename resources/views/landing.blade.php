@@ -28,6 +28,10 @@
             display: flex;
             flex-direction: column;
         }
+        a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, tr:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
         #fetch-bar {
             position: fixed;
             top: 0;
@@ -71,6 +75,20 @@
         .d2 { animation-delay: 100ms; }
         .d3 { animation-delay: 160ms; }
         .d4 { animation-delay: 220ms; }
+        .status-line {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: var(--muted);
+            margin-bottom: 16px;
+        }
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--good);
+        }
         h1 {
             font-size: clamp(32px, 5vw, 48px);
             font-weight: 600;
@@ -115,8 +133,28 @@
         }
         .btn-secondary:hover { border-color: rgba(244, 246, 250, 0.25); background: var(--surface-hover); }
         .btn-secondary:active { transform: scale(0.98); }
+        .stats {
+            margin-top: 40px;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+        .stat {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px 20px;
+        }
+        .stat-label { font-size: 13px; color: var(--muted); }
+        .stat-val {
+            margin-top: 4px;
+            font-size: 24px;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        }
         .panel {
-            margin-top: 56px;
+            margin-top: 24px;
             background: var(--surface);
             border: 1px solid var(--border);
             border-radius: 12px;
@@ -148,10 +186,8 @@
             border-radius: 8px;
             padding: 6px 12px;
             font-size: 13px;
-            outline: none;
             transition: border-color 150ms ease;
         }
-        input:focus, select:focus { border-color: var(--accent); }
         table {
             width: 100%;
             border-collapse: collapse;
@@ -165,12 +201,23 @@
             color: var(--muted);
             border-bottom: 1px solid var(--border);
         }
-        tbody tr {
+        tbody tr.data-row {
+            cursor: pointer;
             transition: background-color 150ms ease;
             opacity: 0;
             animation: enter 360ms var(--ease) forwards;
         }
-        tbody tr:hover { background: var(--surface-hover); }
+        tbody tr.data-row:hover { background: var(--surface-hover); }
+        tbody tr.detail-row td {
+            background: var(--bg);
+            padding: 12px 20px;
+            font-size: 13px;
+            color: var(--muted);
+            border-bottom: 1px solid var(--border);
+        }
+        .detail-links { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 6px; }
+        .detail-links a { color: var(--accent); text-decoration: none; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+        .detail-links a:hover { text-decoration: underline; }
         td {
             padding: 14px 20px;
             border-bottom: 1px solid var(--border);
@@ -207,12 +254,13 @@
         footer a { color: var(--muted); text-decoration: none; transition: color 150ms ease; }
         footer a:hover { color: var(--text); }
         @media (max-width: 640px) {
+            .stats { grid-template-columns: 1fr; }
             .hide-sm { display: none; }
             th, td { padding: 12px 14px; }
         }
         @media (prefers-reduced-motion: reduce) {
-            .anim, tbody tr { animation: none; opacity: 1; }
-            #fetch-bar, .btn-primary, .btn-secondary, tbody tr { transition: none; }
+            .anim, tbody tr.data-row { animation: none; opacity: 1; }
+            #fetch-bar, .btn-primary, .btn-secondary, tbody tr.data-row { transition: none; }
         }
     </style>
 </head>
@@ -227,12 +275,31 @@
         </nav>
     </header>
     <main>
+        <div class="status-line anim d1">
+            <span class="dot" aria-hidden="true"></span>
+            <span>Live Market Data</span>
+        </div>
         <h1 class="anim d1">Philippine market price monitor against DTI SRP</h1>
         <p class="lead anim d2">REST API for recording public market prices, tracking daily trends, and comparing crowd-sourced reports against official DTI suggested retail prices.</p>
         <div class="actions anim d3">
             <a href="/docs" class="btn-primary">Read API Docs</a>
             <a href="/api/v1/commodities" class="btn-secondary">JSON Endpoint</a>
         </div>
+
+        <section class="stats anim d4" aria-label="Summary metrics">
+            <div class="stat">
+                <div class="stat-label">Tracked Goods</div>
+                <div class="stat-val" id="stat-goods">—</div>
+            </div>
+            <div class="stat">
+                <div class="stat-label">Public Markets</div>
+                <div class="stat-val" id="stat-markets">—</div>
+            </div>
+            <div class="stat">
+                <div class="stat-label">Flagged (&gt;30% SRP)</div>
+                <div class="stat-val" id="stat-flagged">—</div>
+            </div>
+        </section>
 
         <section class="panel anim d4" aria-label="Live market price comparison">
             <div class="panel-toolbar">
@@ -262,6 +329,7 @@
             const catEl = document.getElementById('category');
             const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             let rows = [];
+            let expandedId = null;
             let hasAnimated = false;
 
             function fmtPeso(val) {
@@ -323,28 +391,65 @@
                                     diffClass = diff > 30 ? 'bad' : diff > 0 ? 'warn' : 'good';
                                 }
                                 const delay = hasAnimated ? 0 : Math.min(i * 35, 280);
+                                const isOpen = expandedId === r.id;
                                 return `
-                                    <tr style="animation-delay:${delay}ms">
+                                    <tr class="data-row" tabindex="0" data-id="${r.id}" style="animation-delay:${delay}ms" aria-expanded="${isOpen}">
                                         <td>${r.name} <span class="muted">(${r.unit})</span></td>
                                         <td class="hide-sm muted">${r.category}</td>
                                         <td class="num muted" ${r.srp !== null ? `data-val="${r.srp}"` : ''}>${fmtPeso(r.srp)}</td>
                                         <td class="num" ${r.average_price !== null ? `data-val="${r.average_price}"` : ''}>${fmtPeso(r.average_price)}</td>
                                         <td class="num ${diffClass}">${diffText}</td>
                                     </tr>
+                                    ${isOpen ? `
+                                        <tr class="detail-row">
+                                            <td colspan="5">
+                                                <div>Reports (7d): ${r.report_count ?? 0} · Difference: ${r.difference !== null ? fmtPeso(r.difference) : '—'}</div>
+                                                <div class="detail-links">
+                                                    <a href="/api/v1/commodities/${r.id}/compare" target="_blank" rel="noopener">GET /compare</a>
+                                                    <a href="/api/v1/commodities/${r.id}/trend" target="_blank" rel="noopener">GET /trend</a>
+                                                    <a href="/api/v1/price-reports?commodity_id=${r.id}" target="_blank" rel="noopener">GET /price-reports</a>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    ` : ''}
                                 `;
                             }).join('')}
                         </tbody>
                     </table>
                 `;
+
+                wrap.querySelectorAll('tr.data-row').forEach(tr => {
+                    const toggle = () => {
+                        const id = Number(tr.dataset.id);
+                        expandedId = expandedId === id ? null : id;
+                        render();
+                    };
+                    tr.addEventListener('click', toggle);
+                    tr.addEventListener('keydown', e => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            toggle();
+                        }
+                    });
+                });
+
                 tweenNumbers();
             }
 
             try {
-                bar.style.width = '45%';
-                const res = await fetch('/api/v1/commodities?per_page=50');
-                const json = await res.json();
-                const commodities = json.data || [];
+                bar.style.width = '40%';
+                const [cRes, mRes] = await Promise.all([
+                    fetch('/api/v1/commodities?per_page=50'),
+                    fetch('/api/v1/markets?per_page=50')
+                ]);
+                const cJson = await cRes.json();
+                const mJson = await mRes.json();
+                const commodities = cJson.data || [];
+                const markets = mJson.data || [];
                 bar.style.width = '75%';
+
+                document.getElementById('stat-goods').textContent = commodities.length;
+                document.getElementById('stat-markets').textContent = markets.length;
 
                 const categories = [...new Set(commodities.map(c => c.category))].sort();
                 categories.forEach(c => {
@@ -363,12 +468,17 @@
                             ...c,
                             srp: d.srp ?? null,
                             average_price: d.average_price ?? null,
+                            difference: d.difference ?? null,
                             percent_difference: d.percent_difference ?? null,
+                            report_count: d.report_count ?? 0,
                         };
                     } catch {
-                        return { ...c, srp: null, average_price: null, percent_difference: null };
+                        return { ...c, srp: null, average_price: null, difference: null, percent_difference: null, report_count: 0 };
                     }
                 }));
+
+                const flaggedCount = rows.filter(r => r.percent_difference !== null && r.percent_difference > 30).length;
+                document.getElementById('stat-flagged').textContent = flaggedCount;
 
                 bar.style.width = '100%';
                 setTimeout(() => { bar.style.opacity = '0'; }, 200);
