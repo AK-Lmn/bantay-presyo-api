@@ -89,7 +89,7 @@ class SyncDaPricesCommand extends Command
             }
 
             $now = now();
-            $evaluation = $analytics->evaluateFlag($commodity, $price, $now);
+            $evaluation = $analytics->assess($commodity, $price, $now);
 
             PriceReport::create([
                 'commodity_id' => $commodity->id,
@@ -104,7 +104,7 @@ class SyncDaPricesCommand extends Command
         }
 
         fclose($handle);
-        $analytics->bustCache();
+        PriceAnalyticsService::clearCache();
 
         $this->info("Synced {$inserted} DA price reports ({$skipped} skipped).");
 
