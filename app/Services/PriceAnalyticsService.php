@@ -74,7 +74,7 @@ class PriceAnalyticsService
         $stats = PriceReport::query()
             ->visible()
             ->toBase()
-            ->selectRaw('AVG(price) as average, COUNT(*) as report_count')
+            ->selectRaw('AVG(price) as average, PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY price) as median, COUNT(*) as report_count')
             ->where('commodity_id', $commodity->id)
             ->when($marketId, fn ($query) => $query->where('market_id', $marketId))
             ->whereBetween('reported_at', [$from, $to])
@@ -82,6 +82,7 @@ class PriceAnalyticsService
 
         $count = (int) ($stats->report_count ?? 0);
         $average = $count > 0 ? round((float) $stats->average, 2) : null;
+        $median = $count > 0 ? round((float) $stats->median, 2) : null;
         $srp = $commodity->currentSrp($to);
         $srpPrice = $srp !== null ? (float) $srp->price : null;
 
@@ -102,6 +103,7 @@ class PriceAnalyticsService
                 'days' => $days,
             ],
             'average_price' => $average,
+            'median_price' => $median,
             'report_count' => $count,
             'srp' => $srp === null ? null : [
                 'price' => $srpPrice,
