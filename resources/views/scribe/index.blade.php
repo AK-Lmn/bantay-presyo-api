@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
     <meta charset="utf-8">
@@ -26,7 +26,7 @@
             </style>
 
     <script>
-        var tryItOutBaseUrl = "http://localhost:8000";
+        var tryItOutBaseUrl = "https://bantay-presyo-api.onrender.com";
         var useCsrf = Boolean();
         var csrfUrl = "/sanctum/csrf-cookie";
     </script>
@@ -187,7 +187,7 @@
     <ul class="toc-footer" id="toc-footer">
                     <li style="padding-bottom: 5px;"><a href="{{ route("scribe.postman") }}">View Postman collection</a></li>
                             <li style="padding-bottom: 5px;"><a href="{{ route("scribe.openapi") }}">View OpenAPI spec</a></li>
-                <li><a href="http://github.com/knuckleswtf/scribe">Documentation powered by Scribe ✍</a></li>
+                <li><a href="http://github.com/knuckleswtf/scribe">Documentation powered by Scribe âœ</a></li>
     </ul>
 
     <ul class="toc-footer" id="last-updated">
@@ -201,7 +201,7 @@
         <h1 id="introduction">Introduction</h1>
 <p>Market prices of basic goods in the Philippines, compared against DTI suggested retail prices (SRP).</p>
 <aside>
-    <strong>Base URL</strong>: <code>http://localhost:8000</code>
+    <strong>Base URL</strong>: <code>https://bantay-presyo-api.onrender.com</code>
 </aside>
 <pre><code>All endpoints live under `/api/v1` and return JSON.
 
@@ -237,7 +237,7 @@ Timestamps are ISO 8601 in UTC. Dates (`from`, `to`, `effective_date`) use `YYYY
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost:8000/api/v1/auth/register" \
+    "https://bantay-presyo-api.onrender.com/api/v1/auth/register" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
@@ -251,7 +251,7 @@ Timestamps are ISO 8601 in UTC. Dates (`from`, `to`, `effective_date`) use `YYYY
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/auth/register"
+    "https://bantay-presyo-api.onrender.com/api/v1/auth/register"
 );
 
 const headers = {
@@ -303,19 +303,19 @@ You can check the Dev Tools console for debugging information.</code></pre>
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-tryout-POSTapi-v1-auth-register"
-                    onclick="tryItOut('POSTapi-v1-auth-register');">Try it out ⚡
+                    onclick="tryItOut('POSTapi-v1-auth-register');">Try it out âš¡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-canceltryout-POSTapi-v1-auth-register"
-                    onclick="cancelTryOut('POSTapi-v1-auth-register');" hidden>Cancel 🛑
+                    onclick="cancelTryOut('POSTapi-v1-auth-register');" hidden>Cancel ðŸ›‘
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-executetryout-POSTapi-v1-auth-register"
-                    data-initial-text="Send Request 💥"
-                    data-loading-text="⏱ Sending..."
-                    hidden>Send Request 💥
+                    data-initial-text="Send Request ðŸ’¥"
+                    data-loading-text="â± Sending..."
+                    hidden>Send Request ðŸ’¥
             </button>
             </h3>
             <p>
@@ -411,7 +411,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost:8000/api/v1/auth/login" \
+    "https://bantay-presyo-api.onrender.com/api/v1/auth/login" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
@@ -424,7 +424,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/auth/login"
+    "https://bantay-presyo-api.onrender.com/api/v1/auth/login"
 );
 
 const headers = {
@@ -475,19 +475,19 @@ You can check the Dev Tools console for debugging information.</code></pre>
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-tryout-POSTapi-v1-auth-login"
-                    onclick="tryItOut('POSTapi-v1-auth-login');">Try it out ⚡
+                    onclick="tryItOut('POSTapi-v1-auth-login');">Try it out âš¡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-canceltryout-POSTapi-v1-auth-login"
-                    onclick="cancelTryOut('POSTapi-v1-auth-login');" hidden>Cancel 🛑
+                    onclick="cancelTryOut('POSTapi-v1-auth-login');" hidden>Cancel ðŸ›‘
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-executetryout-POSTapi-v1-auth-login"
-                    data-initial-text="Send Request 💥"
-                    data-loading-text="⏱ Sending..."
-                    hidden>Send Request 💥
+                    data-initial-text="Send Request ðŸ’¥"
+                    data-loading-text="â± Sending..."
+                    hidden>Send Request ðŸ’¥
             </button>
             </h3>
             <p>
@@ -572,7 +572,7 @@ The emailed link points to <code>FRONTEND_URL/reset-password?token=...&amp;email
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost:8000/api/v1/auth/forgot-password" \
+    "https://bantay-presyo-api.onrender.com/api/v1/auth/forgot-password" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
@@ -583,7 +583,7 @@ The emailed link points to <code>FRONTEND_URL/reset-password?token=...&amp;email
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/auth/forgot-password"
+    "https://bantay-presyo-api.onrender.com/api/v1/auth/forgot-password"
 );
 
 const headers = {
@@ -632,19 +632,19 @@ You can check the Dev Tools console for debugging information.</code></pre>
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-tryout-POSTapi-v1-auth-forgot-password"
-                    onclick="tryItOut('POSTapi-v1-auth-forgot-password');">Try it out ⚡
+                    onclick="tryItOut('POSTapi-v1-auth-forgot-password');">Try it out âš¡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-canceltryout-POSTapi-v1-auth-forgot-password"
-                    onclick="cancelTryOut('POSTapi-v1-auth-forgot-password');" hidden>Cancel 🛑
+                    onclick="cancelTryOut('POSTapi-v1-auth-forgot-password');" hidden>Cancel ðŸ›‘
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-executetryout-POSTapi-v1-auth-forgot-password"
-                    data-initial-text="Send Request 💥"
-                    data-loading-text="⏱ Sending..."
-                    hidden>Send Request 💥
+                    data-initial-text="Send Request ðŸ’¥"
+                    data-loading-text="â± Sending..."
+                    hidden>Send Request ðŸ’¥
             </button>
             </h3>
             <p>
@@ -704,7 +704,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost:8000/api/v1/auth/reset-password" \
+    "https://bantay-presyo-api.onrender.com/api/v1/auth/reset-password" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
@@ -717,7 +717,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/auth/reset-password"
+    "https://bantay-presyo-api.onrender.com/api/v1/auth/reset-password"
 );
 
 const headers = {
@@ -768,19 +768,19 @@ You can check the Dev Tools console for debugging information.</code></pre>
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-tryout-POSTapi-v1-auth-reset-password"
-                    onclick="tryItOut('POSTapi-v1-auth-reset-password');">Try it out ⚡
+                    onclick="tryItOut('POSTapi-v1-auth-reset-password');">Try it out âš¡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-canceltryout-POSTapi-v1-auth-reset-password"
-                    onclick="cancelTryOut('POSTapi-v1-auth-reset-password');" hidden>Cancel 🛑
+                    onclick="cancelTryOut('POSTapi-v1-auth-reset-password');" hidden>Cancel ðŸ›‘
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-executetryout-POSTapi-v1-auth-reset-password"
-                    data-initial-text="Send Request 💥"
-                    data-loading-text="⏱ Sending..."
-                    hidden>Send Request 💥
+                    data-initial-text="Send Request ðŸ’¥"
+                    data-loading-text="â± Sending..."
+                    hidden>Send Request ðŸ’¥
             </button>
             </h3>
             <p>
@@ -865,14 +865,14 @@ requires a verified email.</p>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/auth/email/verify/architecto/architecto" \
+    --get "https://bantay-presyo-api.onrender.com/api/v1/auth/email/verify/architecto/architecto" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/auth/email/verify/architecto/architecto"
+    "https://bantay-presyo-api.onrender.com/api/v1/auth/email/verify/architecto/architecto"
 );
 
 const headers = {
@@ -939,19 +939,19 @@ You can check the Dev Tools console for debugging information.</code></pre>
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-tryout-GETapi-v1-auth-email-verify--id---hash-"
-                    onclick="tryItOut('GETapi-v1-auth-email-verify--id---hash-');">Try it out ⚡
+                    onclick="tryItOut('GETapi-v1-auth-email-verify--id---hash-');">Try it out âš¡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-canceltryout-GETapi-v1-auth-email-verify--id---hash-"
-                    onclick="cancelTryOut('GETapi-v1-auth-email-verify--id---hash-');" hidden>Cancel 🛑
+                    onclick="cancelTryOut('GETapi-v1-auth-email-verify--id---hash-');" hidden>Cancel ðŸ›‘
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-executetryout-GETapi-v1-auth-email-verify--id---hash-"
-                    data-initial-text="Send Request 💥"
-                    data-loading-text="⏱ Sending..."
-                    hidden>Send Request 💥
+                    data-initial-text="Send Request ðŸ’¥"
+                    data-loading-text="â± Sending..."
+                    hidden>Send Request ðŸ’¥
             </button>
             </h3>
             <p>
@@ -1024,7 +1024,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost:8000/api/v1/auth/logout" \
+    "https://bantay-presyo-api.onrender.com/api/v1/auth/logout" \
     --header "Authorization: Bearer {YOUR_TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -1032,7 +1032,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/auth/logout"
+    "https://bantay-presyo-api.onrender.com/api/v1/auth/logout"
 );
 
 const headers = {
@@ -1078,19 +1078,19 @@ You can check the Dev Tools console for debugging information.</code></pre>
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-tryout-POSTapi-v1-auth-logout"
-                    onclick="tryItOut('POSTapi-v1-auth-logout');">Try it out ⚡
+                    onclick="tryItOut('POSTapi-v1-auth-logout');">Try it out âš¡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-canceltryout-POSTapi-v1-auth-logout"
-                    onclick="cancelTryOut('POSTapi-v1-auth-logout');" hidden>Cancel 🛑
+                    onclick="cancelTryOut('POSTapi-v1-auth-logout');" hidden>Cancel ðŸ›‘
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-executetryout-POSTapi-v1-auth-logout"
-                    data-initial-text="Send Request 💥"
-                    data-loading-text="⏱ Sending..."
-                    hidden>Send Request 💥
+                    data-initial-text="Send Request ðŸ’¥"
+                    data-loading-text="â± Sending..."
+                    hidden>Send Request ðŸ’¥
             </button>
             </h3>
             <p>
@@ -1150,7 +1150,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost:8000/api/v1/auth/email/verification-notification" \
+    "https://bantay-presyo-api.onrender.com/api/v1/auth/email/verification-notification" \
     --header "Authorization: Bearer {YOUR_TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -1158,7 +1158,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/auth/email/verification-notification"
+    "https://bantay-presyo-api.onrender.com/api/v1/auth/email/verification-notification"
 );
 
 const headers = {
@@ -1204,19 +1204,19 @@ You can check the Dev Tools console for debugging information.</code></pre>
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-tryout-POSTapi-v1-auth-email-verification-notification"
-                    onclick="tryItOut('POSTapi-v1-auth-email-verification-notification');">Try it out ⚡
+                    onclick="tryItOut('POSTapi-v1-auth-email-verification-notification');">Try it out âš¡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-canceltryout-POSTapi-v1-auth-email-verification-notification"
-                    onclick="cancelTryOut('POSTapi-v1-auth-email-verification-notification');" hidden>Cancel 🛑
+                    onclick="cancelTryOut('POSTapi-v1-auth-email-verification-notification');" hidden>Cancel ðŸ›‘
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-executetryout-POSTapi-v1-auth-email-verification-notification"
-                    data-initial-text="Send Request 💥"
-                    data-loading-text="⏱ Sending..."
-                    hidden>Send Request 💥
+                    data-initial-text="Send Request ðŸ’¥"
+                    data-loading-text="â± Sending..."
+                    hidden>Send Request ðŸ’¥
             </button>
             </h3>
             <p>
@@ -1279,14 +1279,14 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/commodities?category=Rice&amp;q=pork&amp;page=1&amp;per_page=20" \
+    --get "https://bantay-presyo-api.onrender.com/api/v1/commodities?category=Rice&amp;q=pork&amp;page=1&amp;per_page=20" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/commodities"
+    "https://bantay-presyo-api.onrender.com/api/v1/commodities"
 );
 
 const params = {
@@ -1361,19 +1361,19 @@ You can check the Dev Tools console for debugging information.</code></pre>
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-tryout-GETapi-v1-commodities"
-                    onclick="tryItOut('GETapi-v1-commodities');">Try it out ⚡
+                    onclick="tryItOut('GETapi-v1-commodities');">Try it out âš¡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-canceltryout-GETapi-v1-commodities"
-                    onclick="cancelTryOut('GETapi-v1-commodities');" hidden>Cancel 🛑
+                    onclick="cancelTryOut('GETapi-v1-commodities');" hidden>Cancel ðŸ›‘
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-executetryout-GETapi-v1-commodities"
-                    data-initial-text="Send Request 💥"
-                    data-loading-text="⏱ Sending..."
-                    hidden>Send Request 💥
+                    data-initial-text="Send Request ðŸ’¥"
+                    data-loading-text="â± Sending..."
+                    hidden>Send Request ðŸ’¥
             </button>
             </h3>
             <p>
@@ -1469,14 +1469,14 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/commodities/1" \
+    --get "https://bantay-presyo-api.onrender.com/api/v1/commodities/1" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/commodities/1"
+    "https://bantay-presyo-api.onrender.com/api/v1/commodities/1"
 );
 
 const headers = {
@@ -1544,19 +1544,19 @@ You can check the Dev Tools console for debugging information.</code></pre>
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-tryout-GETapi-v1-commodities--commodity_id-"
-                    onclick="tryItOut('GETapi-v1-commodities--commodity_id-');">Try it out ⚡
+                    onclick="tryItOut('GETapi-v1-commodities--commodity_id-');">Try it out âš¡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-canceltryout-GETapi-v1-commodities--commodity_id-"
-                    onclick="cancelTryOut('GETapi-v1-commodities--commodity_id-');" hidden>Cancel 🛑
+                    onclick="cancelTryOut('GETapi-v1-commodities--commodity_id-');" hidden>Cancel ðŸ›‘
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-executetryout-GETapi-v1-commodities--commodity_id-"
-                    data-initial-text="Send Request 💥"
-                    data-loading-text="⏱ Sending..."
-                    hidden>Send Request 💥
+                    data-initial-text="Send Request ðŸ’¥"
+                    data-loading-text="â± Sending..."
+                    hidden>Send Request ðŸ’¥
             </button>
             </h3>
             <p>
@@ -1616,14 +1616,14 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/commodities/1/trend?from=2026-10-30&amp;to=2026-11-05&amp;market_id=1" \
+    --get "https://bantay-presyo-api.onrender.com/api/v1/commodities/1/trend?from=2026-10-30&amp;to=2026-11-05&amp;market_id=1" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/commodities/1/trend"
+    "https://bantay-presyo-api.onrender.com/api/v1/commodities/1/trend"
 );
 
 const params = {
@@ -1727,19 +1727,19 @@ You can check the Dev Tools console for debugging information.</code></pre>
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-tryout-GETapi-v1-commodities--commodity_id--trend"
-                    onclick="tryItOut('GETapi-v1-commodities--commodity_id--trend');">Try it out ⚡
+                    onclick="tryItOut('GETapi-v1-commodities--commodity_id--trend');">Try it out âš¡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-canceltryout-GETapi-v1-commodities--commodity_id--trend"
-                    onclick="cancelTryOut('GETapi-v1-commodities--commodity_id--trend');" hidden>Cancel 🛑
+                    onclick="cancelTryOut('GETapi-v1-commodities--commodity_id--trend');" hidden>Cancel ðŸ›‘
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-executetryout-GETapi-v1-commodities--commodity_id--trend"
-                    data-initial-text="Send Request 💥"
-                    data-loading-text="⏱ Sending..."
-                    hidden>Send Request 💥
+                    data-initial-text="Send Request ðŸ’¥"
+                    data-loading-text="â± Sending..."
+                    hidden>Send Request ðŸ’¥
             </button>
             </h3>
             <p>
@@ -1836,14 +1836,14 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/commodities/1/compare?days=7&amp;market_id=1" \
+    --get "https://bantay-presyo-api.onrender.com/api/v1/commodities/1/compare?days=7&amp;market_id=1" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/commodities/1/compare"
+    "https://bantay-presyo-api.onrender.com/api/v1/commodities/1/compare"
 );
 
 const params = {
@@ -1928,19 +1928,19 @@ You can check the Dev Tools console for debugging information.</code></pre>
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-tryout-GETapi-v1-commodities--commodity_id--compare"
-                    onclick="tryItOut('GETapi-v1-commodities--commodity_id--compare');">Try it out ⚡
+                    onclick="tryItOut('GETapi-v1-commodities--commodity_id--compare');">Try it out âš¡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-canceltryout-GETapi-v1-commodities--commodity_id--compare"
-                    onclick="cancelTryOut('GETapi-v1-commodities--commodity_id--compare');" hidden>Cancel 🛑
+                    onclick="cancelTryOut('GETapi-v1-commodities--commodity_id--compare');" hidden>Cancel ðŸ›‘
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-executetryout-GETapi-v1-commodities--commodity_id--compare"
-                    data-initial-text="Send Request 💥"
-                    data-loading-text="⏱ Sending..."
-                    hidden>Send Request 💥
+                    data-initial-text="Send Request ðŸ’¥"
+                    data-loading-text="â± Sending..."
+                    hidden>Send Request ðŸ’¥
             </button>
             </h3>
             <p>
@@ -2026,7 +2026,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost:8000/api/v1/commodities" \
+    "https://bantay-presyo-api.onrender.com/api/v1/commodities" \
     --header "Authorization: Bearer {YOUR_TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
@@ -2040,7 +2040,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/commodities"
+    "https://bantay-presyo-api.onrender.com/api/v1/commodities"
 );
 
 const headers = {
@@ -2092,19 +2092,19 @@ You can check the Dev Tools console for debugging information.</code></pre>
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-tryout-POSTapi-v1-commodities"
-                    onclick="tryItOut('POSTapi-v1-commodities');">Try it out ⚡
+                    onclick="tryItOut('POSTapi-v1-commodities');">Try it out âš¡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-canceltryout-POSTapi-v1-commodities"
-                    onclick="cancelTryOut('POSTapi-v1-commodities');" hidden>Cancel 🛑
+                    onclick="cancelTryOut('POSTapi-v1-commodities');" hidden>Cancel ðŸ›‘
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-executetryout-POSTapi-v1-commodities"
-                    data-initial-text="Send Request 💥"
-                    data-loading-text="⏱ Sending..."
-                    hidden>Send Request 💥
+                    data-initial-text="Send Request ðŸ’¥"
+                    data-loading-text="â± Sending..."
+                    hidden>Send Request ðŸ’¥
             </button>
             </h3>
             <p>
@@ -2201,7 +2201,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request PUT \
-    "http://localhost:8000/api/v1/commodities/1" \
+    "https://bantay-presyo-api.onrender.com/api/v1/commodities/1" \
     --header "Authorization: Bearer {YOUR_TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
@@ -2215,7 +2215,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/commodities/1"
+    "https://bantay-presyo-api.onrender.com/api/v1/commodities/1"
 );
 
 const headers = {
@@ -2267,19 +2267,19 @@ You can check the Dev Tools console for debugging information.</code></pre>
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-tryout-PUTapi-v1-commodities--commodity_id-"
-                    onclick="tryItOut('PUTapi-v1-commodities--commodity_id-');">Try it out ⚡
+                    onclick="tryItOut('PUTapi-v1-commodities--commodity_id-');">Try it out âš¡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-canceltryout-PUTapi-v1-commodities--commodity_id-"
-                    onclick="cancelTryOut('PUTapi-v1-commodities--commodity_id-');" hidden>Cancel 🛑
+                    onclick="cancelTryOut('PUTapi-v1-commodities--commodity_id-');" hidden>Cancel ðŸ›‘
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-executetryout-PUTapi-v1-commodities--commodity_id-"
-                    data-initial-text="Send Request 💥"
-                    data-loading-text="⏱ Sending..."
-                    hidden>Send Request 💥
+                    data-initial-text="Send Request ðŸ’¥"
+                    data-loading-text="â± Sending..."
+                    hidden>Send Request ðŸ’¥
             </button>
             </h3>
             <p>
@@ -2389,7 +2389,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request DELETE \
-    "http://localhost:8000/api/v1/commodities/1" \
+    "https://bantay-presyo-api.onrender.com/api/v1/commodities/1" \
     --header "Authorization: Bearer {YOUR_TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -2397,7 +2397,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/commodities/1"
+    "https://bantay-presyo-api.onrender.com/api/v1/commodities/1"
 );
 
 const headers = {
@@ -2443,19 +2443,19 @@ You can check the Dev Tools console for debugging information.</code></pre>
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-tryout-DELETEapi-v1-commodities--commodity_id-"
-                    onclick="tryItOut('DELETEapi-v1-commodities--commodity_id-');">Try it out ⚡
+                    onclick="tryItOut('DELETEapi-v1-commodities--commodity_id-');">Try it out âš¡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-canceltryout-DELETEapi-v1-commodities--commodity_id-"
-                    onclick="cancelTryOut('DELETEapi-v1-commodities--commodity_id-');" hidden>Cancel 🛑
+                    onclick="cancelTryOut('DELETEapi-v1-commodities--commodity_id-');" hidden>Cancel ðŸ›‘
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-executetryout-DELETEapi-v1-commodities--commodity_id-"
-                    data-initial-text="Send Request 💥"
-                    data-loading-text="⏱ Sending..."
-                    hidden>Send Request 💥
+                    data-initial-text="Send Request ðŸ’¥"
+                    data-loading-text="â± Sending..."
+                    hidden>Send Request ðŸ’¥
             </button>
             </h3>
             <p>
@@ -2531,14 +2531,14 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/markets?city=Quezon+City&amp;region=NCR&amp;page=1&amp;per_page=20" \
+    --get "https://bantay-presyo-api.onrender.com/api/v1/markets?city=Quezon+City&amp;region=NCR&amp;page=1&amp;per_page=20" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/markets"
+    "https://bantay-presyo-api.onrender.com/api/v1/markets"
 );
 
 const params = {
@@ -2630,19 +2630,19 @@ You can check the Dev Tools console for debugging information.</code></pre>
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-tryout-GETapi-v1-markets"
-                    onclick="tryItOut('GETapi-v1-markets');">Try it out ⚡
+                    onclick="tryItOut('GETapi-v1-markets');">Try it out âš¡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-canceltryout-GETapi-v1-markets"
-                    onclick="cancelTryOut('GETapi-v1-markets');" hidden>Cancel 🛑
+                    onclick="cancelTryOut('GETapi-v1-markets');" hidden>Cancel ðŸ›‘
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-executetryout-GETapi-v1-markets"
-                    data-initial-text="Send Request 💥"
-                    data-loading-text="⏱ Sending..."
-                    hidden>Send Request 💥
+                    data-initial-text="Send Request ðŸ’¥"
+                    data-loading-text="â± Sending..."
+                    hidden>Send Request ðŸ’¥
             </button>
             </h3>
             <p>
@@ -2738,14 +2738,14 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/markets/1" \
+    --get "https://bantay-presyo-api.onrender.com/api/v1/markets/1" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/markets/1"
+    "https://bantay-presyo-api.onrender.com/api/v1/markets/1"
 );
 
 const headers = {
@@ -2813,19 +2813,19 @@ You can check the Dev Tools console for debugging information.</code></pre>
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-tryout-GETapi-v1-markets--market_id-"
-                    onclick="tryItOut('GETapi-v1-markets--market_id-');">Try it out ⚡
+                    onclick="tryItOut('GETapi-v1-markets--market_id-');">Try it out âš¡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-canceltryout-GETapi-v1-markets--market_id-"
-                    onclick="cancelTryOut('GETapi-v1-markets--market_id-');" hidden>Cancel 🛑
+                    onclick="cancelTryOut('GETapi-v1-markets--market_id-');" hidden>Cancel ðŸ›‘
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-executetryout-GETapi-v1-markets--market_id-"
-                    data-initial-text="Send Request 💥"
-                    data-loading-text="⏱ Sending..."
-                    hidden>Send Request 💥
+                    data-initial-text="Send Request ðŸ’¥"
+                    data-loading-text="â± Sending..."
+                    hidden>Send Request ðŸ’¥
             </button>
             </h3>
             <p>
@@ -2886,7 +2886,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost:8000/api/v1/markets" \
+    "https://bantay-presyo-api.onrender.com/api/v1/markets" \
     --header "Authorization: Bearer {YOUR_TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
@@ -2900,7 +2900,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/markets"
+    "https://bantay-presyo-api.onrender.com/api/v1/markets"
 );
 
 const headers = {
@@ -2952,19 +2952,19 @@ You can check the Dev Tools console for debugging information.</code></pre>
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-tryout-POSTapi-v1-markets"
-                    onclick="tryItOut('POSTapi-v1-markets');">Try it out ⚡
+                    onclick="tryItOut('POSTapi-v1-markets');">Try it out âš¡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-canceltryout-POSTapi-v1-markets"
-                    onclick="cancelTryOut('POSTapi-v1-markets');" hidden>Cancel 🛑
+                    onclick="cancelTryOut('POSTapi-v1-markets');" hidden>Cancel ðŸ›‘
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-executetryout-POSTapi-v1-markets"
-                    data-initial-text="Send Request 💥"
-                    data-loading-text="⏱ Sending..."
-                    hidden>Send Request 💥
+                    data-initial-text="Send Request ðŸ’¥"
+                    data-loading-text="â± Sending..."
+                    hidden>Send Request ðŸ’¥
             </button>
             </h3>
             <p>
@@ -3061,7 +3061,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request PUT \
-    "http://localhost:8000/api/v1/markets/1" \
+    "https://bantay-presyo-api.onrender.com/api/v1/markets/1" \
     --header "Authorization: Bearer {YOUR_TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
@@ -3075,7 +3075,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/markets/1"
+    "https://bantay-presyo-api.onrender.com/api/v1/markets/1"
 );
 
 const headers = {
@@ -3127,19 +3127,19 @@ You can check the Dev Tools console for debugging information.</code></pre>
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-tryout-PUTapi-v1-markets--market_id-"
-                    onclick="tryItOut('PUTapi-v1-markets--market_id-');">Try it out ⚡
+                    onclick="tryItOut('PUTapi-v1-markets--market_id-');">Try it out âš¡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-canceltryout-PUTapi-v1-markets--market_id-"
-                    onclick="cancelTryOut('PUTapi-v1-markets--market_id-');" hidden>Cancel 🛑
+                    onclick="cancelTryOut('PUTapi-v1-markets--market_id-');" hidden>Cancel ðŸ›‘
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-executetryout-PUTapi-v1-markets--market_id-"
-                    data-initial-text="Send Request 💥"
-                    data-loading-text="⏱ Sending..."
-                    hidden>Send Request 💥
+                    data-initial-text="Send Request ðŸ’¥"
+                    data-loading-text="â± Sending..."
+                    hidden>Send Request ðŸ’¥
             </button>
             </h3>
             <p>
@@ -3249,7 +3249,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request DELETE \
-    "http://localhost:8000/api/v1/markets/1" \
+    "https://bantay-presyo-api.onrender.com/api/v1/markets/1" \
     --header "Authorization: Bearer {YOUR_TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -3257,7 +3257,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/markets/1"
+    "https://bantay-presyo-api.onrender.com/api/v1/markets/1"
 );
 
 const headers = {
@@ -3303,19 +3303,19 @@ You can check the Dev Tools console for debugging information.</code></pre>
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-tryout-DELETEapi-v1-markets--market_id-"
-                    onclick="tryItOut('DELETEapi-v1-markets--market_id-');">Try it out ⚡
+                    onclick="tryItOut('DELETEapi-v1-markets--market_id-');">Try it out âš¡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-canceltryout-DELETEapi-v1-markets--market_id-"
-                    onclick="cancelTryOut('DELETEapi-v1-markets--market_id-');" hidden>Cancel 🛑
+                    onclick="cancelTryOut('DELETEapi-v1-markets--market_id-');" hidden>Cancel ðŸ›‘
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-executetryout-DELETEapi-v1-markets--market_id-"
-                    data-initial-text="Send Request 💥"
-                    data-loading-text="⏱ Sending..."
-                    hidden>Send Request 💥
+                    data-initial-text="Send Request ðŸ’¥"
+                    data-loading-text="â± Sending..."
+                    hidden>Send Request ðŸ’¥
             </button>
             </h3>
             <p>
@@ -3391,14 +3391,14 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/srps?commodity_id=1&amp;page=1&amp;per_page=20" \
+    --get "https://bantay-presyo-api.onrender.com/api/v1/srps?commodity_id=1&amp;page=1&amp;per_page=20" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/srps"
+    "https://bantay-presyo-api.onrender.com/api/v1/srps"
 );
 
 const params = {
@@ -3487,19 +3487,19 @@ You can check the Dev Tools console for debugging information.</code></pre>
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-tryout-GETapi-v1-srps"
-                    onclick="tryItOut('GETapi-v1-srps');">Try it out ⚡
+                    onclick="tryItOut('GETapi-v1-srps');">Try it out âš¡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-canceltryout-GETapi-v1-srps"
-                    onclick="cancelTryOut('GETapi-v1-srps');" hidden>Cancel 🛑
+                    onclick="cancelTryOut('GETapi-v1-srps');" hidden>Cancel ðŸ›‘
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-executetryout-GETapi-v1-srps"
-                    data-initial-text="Send Request 💥"
-                    data-loading-text="⏱ Sending..."
-                    hidden>Send Request 💥
+                    data-initial-text="Send Request ðŸ’¥"
+                    data-loading-text="â± Sending..."
+                    hidden>Send Request ðŸ’¥
             </button>
             </h3>
             <p>
@@ -3584,7 +3584,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost:8000/api/v1/srps" \
+    "https://bantay-presyo-api.onrender.com/api/v1/srps" \
     --header "Authorization: Bearer {YOUR_TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
@@ -3598,7 +3598,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/srps"
+    "https://bantay-presyo-api.onrender.com/api/v1/srps"
 );
 
 const headers = {
@@ -3650,19 +3650,19 @@ You can check the Dev Tools console for debugging information.</code></pre>
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-tryout-POSTapi-v1-srps"
-                    onclick="tryItOut('POSTapi-v1-srps');">Try it out ⚡
+                    onclick="tryItOut('POSTapi-v1-srps');">Try it out âš¡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-canceltryout-POSTapi-v1-srps"
-                    onclick="cancelTryOut('POSTapi-v1-srps');" hidden>Cancel 🛑
+                    onclick="cancelTryOut('POSTapi-v1-srps');" hidden>Cancel ðŸ›‘
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-executetryout-POSTapi-v1-srps"
-                    data-initial-text="Send Request 💥"
-                    data-loading-text="⏱ Sending..."
-                    hidden>Send Request 💥
+                    data-initial-text="Send Request ðŸ’¥"
+                    data-loading-text="â± Sending..."
+                    hidden>Send Request ðŸ’¥
             </button>
             </h3>
             <p>
@@ -3761,7 +3761,7 @@ and every bad row is listed in <code>error.details.file</code>. See <code>docs/s
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost:8000/api/v1/srps/import" \
+    "https://bantay-presyo-api.onrender.com/api/v1/srps/import" \
     --header "Authorization: Bearer {YOUR_TOKEN}" \
     --header "Content-Type: multipart/form-data" \
     --header "Accept: application/json" \
@@ -3771,7 +3771,7 @@ and every bad row is listed in <code>error.details.file</code>. See <code>docs/s
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/srps/import"
+    "https://bantay-presyo-api.onrender.com/api/v1/srps/import"
 );
 
 const headers = {
@@ -3821,19 +3821,19 @@ You can check the Dev Tools console for debugging information.</code></pre>
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-tryout-POSTapi-v1-srps-import"
-                    onclick="tryItOut('POSTapi-v1-srps-import');">Try it out ⚡
+                    onclick="tryItOut('POSTapi-v1-srps-import');">Try it out âš¡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-canceltryout-POSTapi-v1-srps-import"
-                    onclick="cancelTryOut('POSTapi-v1-srps-import');" hidden>Cancel 🛑
+                    onclick="cancelTryOut('POSTapi-v1-srps-import');" hidden>Cancel ðŸ›‘
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-executetryout-POSTapi-v1-srps-import"
-                    data-initial-text="Send Request 💥"
-                    data-loading-text="⏱ Sending..."
-                    hidden>Send Request 💥
+                    data-initial-text="Send Request ðŸ’¥"
+                    data-loading-text="â± Sending..."
+                    hidden>Send Request ðŸ’¥
             </button>
             </h3>
             <p>
@@ -3918,7 +3918,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request DELETE \
-    "http://localhost:8000/api/v1/srps/1" \
+    "https://bantay-presyo-api.onrender.com/api/v1/srps/1" \
     --header "Authorization: Bearer {YOUR_TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -3926,7 +3926,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/srps/1"
+    "https://bantay-presyo-api.onrender.com/api/v1/srps/1"
 );
 
 const headers = {
@@ -3972,19 +3972,19 @@ You can check the Dev Tools console for debugging information.</code></pre>
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-tryout-DELETEapi-v1-srps--srp_id-"
-                    onclick="tryItOut('DELETEapi-v1-srps--srp_id-');">Try it out ⚡
+                    onclick="tryItOut('DELETEapi-v1-srps--srp_id-');">Try it out âš¡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-canceltryout-DELETEapi-v1-srps--srp_id-"
-                    onclick="cancelTryOut('DELETEapi-v1-srps--srp_id-');" hidden>Cancel 🛑
+                    onclick="cancelTryOut('DELETEapi-v1-srps--srp_id-');" hidden>Cancel ðŸ›‘
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-executetryout-DELETEapi-v1-srps--srp_id-"
-                    data-initial-text="Send Request 💥"
-                    data-loading-text="⏱ Sending..."
-                    hidden>Send Request 💥
+                    data-initial-text="Send Request ðŸ’¥"
+                    data-loading-text="â± Sending..."
+                    hidden>Send Request ðŸ’¥
             </button>
             </h3>
             <p>
@@ -4060,14 +4060,14 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/price-reports?commodity_id=1&amp;market_id=1&amp;from=2026-10-30&amp;to=2026-11-05&amp;page=1&amp;per_page=20&amp;flagged=1&amp;include_hidden=" \
+    --get "https://bantay-presyo-api.onrender.com/api/v1/price-reports?commodity_id=1&amp;market_id=1&amp;from=2026-10-30&amp;to=2026-11-05&amp;page=1&amp;per_page=20&amp;flagged=1&amp;include_hidden=" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/price-reports"
+    "https://bantay-presyo-api.onrender.com/api/v1/price-reports"
 );
 
 const params = {
@@ -4146,19 +4146,19 @@ You can check the Dev Tools console for debugging information.</code></pre>
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-tryout-GETapi-v1-price-reports"
-                    onclick="tryItOut('GETapi-v1-price-reports');">Try it out ⚡
+                    onclick="tryItOut('GETapi-v1-price-reports');">Try it out âš¡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-canceltryout-GETapi-v1-price-reports"
-                    onclick="cancelTryOut('GETapi-v1-price-reports');" hidden>Cancel 🛑
+                    onclick="cancelTryOut('GETapi-v1-price-reports');" hidden>Cancel ðŸ›‘
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-executetryout-GETapi-v1-price-reports"
-                    data-initial-text="Send Request 💥"
-                    data-loading-text="⏱ Sending..."
-                    hidden>Send Request 💥
+                    data-initial-text="Send Request ðŸ’¥"
+                    data-loading-text="â± Sending..."
+                    hidden>Send Request ðŸ’¥
             </button>
             </h3>
             <p>
@@ -4325,7 +4325,7 @@ Limited to 10 reports a minute and 200 a day per user.</p>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost:8000/api/v1/price-reports" \
+    "https://bantay-presyo-api.onrender.com/api/v1/price-reports" \
     --header "Authorization: Bearer {YOUR_TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
@@ -4340,7 +4340,7 @@ Limited to 10 reports a minute and 200 a day per user.</p>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/price-reports"
+    "https://bantay-presyo-api.onrender.com/api/v1/price-reports"
 );
 
 const headers = {
@@ -4393,19 +4393,19 @@ You can check the Dev Tools console for debugging information.</code></pre>
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-tryout-POSTapi-v1-price-reports"
-                    onclick="tryItOut('POSTapi-v1-price-reports');">Try it out ⚡
+                    onclick="tryItOut('POSTapi-v1-price-reports');">Try it out âš¡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-canceltryout-POSTapi-v1-price-reports"
-                    onclick="cancelTryOut('POSTapi-v1-price-reports');" hidden>Cancel 🛑
+                    onclick="cancelTryOut('POSTapi-v1-price-reports');" hidden>Cancel ðŸ›‘
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-executetryout-POSTapi-v1-price-reports"
-                    data-initial-text="Send Request 💥"
-                    data-loading-text="⏱ Sending..."
-                    hidden>Send Request 💥
+                    data-initial-text="Send Request ðŸ’¥"
+                    data-loading-text="â± Sending..."
+                    hidden>Send Request ðŸ’¥
             </button>
             </h3>
             <p>
@@ -4514,7 +4514,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost:8000/api/v1/price-reports/1/hide" \
+    "https://bantay-presyo-api.onrender.com/api/v1/price-reports/1/hide" \
     --header "Authorization: Bearer {YOUR_TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
@@ -4526,7 +4526,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/price-reports/1/hide"
+    "https://bantay-presyo-api.onrender.com/api/v1/price-reports/1/hide"
 );
 
 const headers = {
@@ -4576,19 +4576,19 @@ You can check the Dev Tools console for debugging information.</code></pre>
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-tryout-POSTapi-v1-price-reports--priceReport_id--hide"
-                    onclick="tryItOut('POSTapi-v1-price-reports--priceReport_id--hide');">Try it out ⚡
+                    onclick="tryItOut('POSTapi-v1-price-reports--priceReport_id--hide');">Try it out âš¡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-canceltryout-POSTapi-v1-price-reports--priceReport_id--hide"
-                    onclick="cancelTryOut('POSTapi-v1-price-reports--priceReport_id--hide');" hidden>Cancel 🛑
+                    onclick="cancelTryOut('POSTapi-v1-price-reports--priceReport_id--hide');" hidden>Cancel ðŸ›‘
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-executetryout-POSTapi-v1-price-reports--priceReport_id--hide"
-                    data-initial-text="Send Request 💥"
-                    data-loading-text="⏱ Sending..."
-                    hidden>Send Request 💥
+                    data-initial-text="Send Request ðŸ’¥"
+                    data-loading-text="â± Sending..."
+                    hidden>Send Request ðŸ’¥
             </button>
             </h3>
             <p>
@@ -4674,7 +4674,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request DELETE \
-    "http://localhost:8000/api/v1/price-reports/1/hide" \
+    "https://bantay-presyo-api.onrender.com/api/v1/price-reports/1/hide" \
     --header "Authorization: Bearer {YOUR_TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -4682,7 +4682,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/price-reports/1/hide"
+    "https://bantay-presyo-api.onrender.com/api/v1/price-reports/1/hide"
 );
 
 const headers = {
@@ -4728,19 +4728,19 @@ You can check the Dev Tools console for debugging information.</code></pre>
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-tryout-DELETEapi-v1-price-reports--priceReport_id--hide"
-                    onclick="tryItOut('DELETEapi-v1-price-reports--priceReport_id--hide');">Try it out ⚡
+                    onclick="tryItOut('DELETEapi-v1-price-reports--priceReport_id--hide');">Try it out âš¡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-canceltryout-DELETEapi-v1-price-reports--priceReport_id--hide"
-                    onclick="cancelTryOut('DELETEapi-v1-price-reports--priceReport_id--hide');" hidden>Cancel 🛑
+                    onclick="cancelTryOut('DELETEapi-v1-price-reports--priceReport_id--hide');" hidden>Cancel ðŸ›‘
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-executetryout-DELETEapi-v1-price-reports--priceReport_id--hide"
-                    data-initial-text="Send Request 💥"
-                    data-loading-text="⏱ Sending..."
-                    hidden>Send Request 💥
+                    data-initial-text="Send Request ðŸ’¥"
+                    data-loading-text="â± Sending..."
+                    hidden>Send Request ðŸ’¥
             </button>
             </h3>
             <p>

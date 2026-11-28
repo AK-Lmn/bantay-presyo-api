@@ -2,7 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 
-Route::redirect('/', '/docs');
+Route::view('/', 'landing');
 
 // Docs are generated with `php artisan scribe:generate` and committed, so these
 // routes work in production where Scribe (a dev dependency) is not installed.
