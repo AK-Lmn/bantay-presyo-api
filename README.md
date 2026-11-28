@@ -2,6 +2,8 @@
 
 REST API for monitoring market prices of basic goods in the Philippines. Users report the prices they see at public markets, and the API compares them with the DTI suggested retail price (SRP) in effect.
 
+**Live**: <https://bantay-presyo-api.onrender.com> · [API Docs](https://bantay-presyo-api.onrender.com/docs) · [Health](https://bantay-presyo-api.onrender.com/up)
+
 ![API docs](docs/screenshot-docs.png)
 
 ## Stack

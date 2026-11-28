@@ -317,7 +317,7 @@
         </section>
     </main>
     <footer>
-        <span>Bantay Presyo API · Built by <a href="https://aklmn.me" target="_blank" rel="noopener">aklmn</a></span>
+        <span>Bantay Presyo API · Sample data for demonstration · Built by <a href="https://aklmn.me" target="_blank" rel="noopener">aklmn</a></span>
         <a href="/up">Health: /up</a>
     </footer>
 
@@ -403,7 +403,7 @@
                                     ${isOpen ? `
                                         <tr class="detail-row">
                                             <td colspan="5">
-                                                <div>Reports (7d): ${r.report_count ?? 0} · Difference: ${r.difference !== null ? fmtPeso(r.difference) : '—'}</div>
+                                                <div>Reports (7d): ${r.report_count ?? 0} · Diff: ${r.difference !== null ? fmtPeso(r.difference) : '—'} · <span id="trend-${r.id}">Loading trend...</span></div>
                                                 <div class="detail-links">
                                                     <a href="/api/v1/commodities/${r.id}/compare" target="_blank" rel="noopener">GET /compare</a>
                                                     <a href="/api/v1/commodities/${r.id}/trend" target="_blank" rel="noopener">GET /trend</a>
@@ -419,10 +419,29 @@
                 `;
 
                 wrap.querySelectorAll('tr.data-row').forEach(tr => {
-                    const toggle = () => {
+                    const toggle = async () => {
                         const id = Number(tr.dataset.id);
                         expandedId = expandedId === id ? null : id;
                         render();
+                        if (expandedId === id) {
+                            const el = document.getElementById(`trend-${id}`);
+                            if (el) {
+                                try {
+                                    const tRes = await fetch(`/api/v1/commodities/${id}/trend`);
+                                    const tJson = await tRes.json();
+                                    const pts = tJson.data || [];
+                                    if (!pts.length) {
+                                        el.textContent = 'No trend points';
+                                    } else {
+                                        const min = Math.min(...pts.map(p => Number(p.min)));
+                                        const max = Math.max(...pts.map(p => Number(p.max)));
+                                        el.textContent = `Range: ${fmtPeso(min)} – ${fmtPeso(max)}`;
+                                    }
+                                } catch {
+                                    el.textContent = 'Trend unavailable';
+                                }
+                            }
+                        }
                     };
                     tr.addEventListener('click', toggle);
                     tr.addEventListener('keydown', e => {
