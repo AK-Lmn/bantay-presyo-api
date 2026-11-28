@@ -39,7 +39,7 @@ COPY . .
 RUN rm -f .env config/scribe.php bootstrap/cache/*.php \
     && composer dump-autoload --optimize --classmap-authoritative --no-dev \
     && chown -R www-data:www-data storage bootstrap/cache /data/caddy /config/caddy \
-    && chmod +x /usr/local/bin/frankenphp
+    && setcap -r /usr/local/bin/frankenphp
 
 USER www-data
 
