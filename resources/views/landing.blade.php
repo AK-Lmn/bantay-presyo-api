@@ -187,7 +187,7 @@
         </section>
     </main>
     <footer>
-        <span>Bantay Presyo API</span>
+        <span>Bantay Presyo API · Built by <a href="https://aklmn.me" target="_blank" rel="noopener">aklmn</a></span>
         <a href="/up">Health: /up</a>
     </footer>
 </body>
