@@ -485,7 +485,7 @@
                         const d = cmpJson.data || {};
                         return {
                             ...c,
-                            srp: d.srp ?? null,
+                            srp: d.srp?.price ?? null,
                             average_price: d.average_price ?? null,
                             difference: d.difference ?? null,
                             percent_difference: d.percent_difference ?? null,
