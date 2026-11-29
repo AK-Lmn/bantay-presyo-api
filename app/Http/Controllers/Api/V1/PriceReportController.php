@@ -42,6 +42,21 @@ class PriceReportController extends Controller
     }
 
     /**
+     * Get a single price report
+     *
+     * Returns details for one price report. Hidden reports return 404 unless requested by an admin.
+     */
+    public function show(PriceReport $priceReport): JsonResponse
+    {
+        if ($priceReport->hidden_at !== null && ! request()->user('sanctum')?->is_admin) {
+            abort(404);
+        }
+
+        return PriceReportResource::make($priceReport->load(['commodity', 'market']))
+            ->response();
+    }
+
+    /**
      * Submit a price report
      *
      * Requires a verified email. `reported_at` defaults to now and cannot be in the future.

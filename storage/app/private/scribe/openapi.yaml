@@ -1,11 +1,11 @@
-openapi: 3.0.3
+﻿openapi: 3.0.3
 info:
   title: 'Bantay Presyo API'
   description: 'Market prices of basic goods in the Philippines, compared against DTI suggested retail prices (SRP).'
   version: 1.0.0
 servers:
   -
-    url: 'http://localhost:8000'
+    url: 'https://bantay-presyo-api.onrender.com'
 tags:
   -
     name: Auth

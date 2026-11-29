@@ -8,6 +8,7 @@ use App\Http\Controllers\Api\V1\PasswordResetController;
 use App\Http\Controllers\Api\V1\PriceReportController;
 use App\Http\Controllers\Api\V1\PriceReportReviewController;
 use App\Http\Controllers\Api\V1\SrpController;
+use App\Http\Controllers\Api\V1\StatsController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
@@ -30,17 +31,22 @@ Route::prefix('v1')->group(function () {
         });
     });
 
-    Route::get('commodities', [CommodityController::class, 'index']);
-    Route::get('commodities/{commodity}', [CommodityController::class, 'show']);
-    Route::get('commodities/{commodity}/trend', [CommodityController::class, 'trend']);
-    Route::get('commodities/{commodity}/compare', [CommodityController::class, 'compare']);
+    Route::middleware('throttle:60,1')->group(function () {
+        Route::get('stats', StatsController::class);
 
-    Route::get('markets', [MarketController::class, 'index']);
-    Route::get('markets/{market}', [MarketController::class, 'show']);
+        Route::get('commodities', [CommodityController::class, 'index']);
+        Route::get('commodities/{commodity}', [CommodityController::class, 'show']);
+        Route::get('commodities/{commodity}/trend', [CommodityController::class, 'trend']);
+        Route::get('commodities/{commodity}/compare', [CommodityController::class, 'compare']);
 
-    Route::get('srps', [SrpController::class, 'index']);
+        Route::get('markets', [MarketController::class, 'index']);
+        Route::get('markets/{market}', [MarketController::class, 'show']);
 
-    Route::get('price-reports', [PriceReportController::class, 'index']);
+        Route::get('srps', [SrpController::class, 'index']);
+
+        Route::get('price-reports', [PriceReportController::class, 'index']);
+        Route::get('price-reports/{priceReport}', [PriceReportController::class, 'show']);
+    });
 
     Route::middleware('auth:sanctum')->group(function () {
         Route::post('price-reports', [PriceReportController::class, 'store'])

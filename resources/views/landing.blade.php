@@ -282,22 +282,23 @@
         <h1 class="anim d1">Philippine market price monitor against DTI SRP</h1>
         <p class="lead anim d2">REST API for recording public market prices, tracking daily trends, and comparing crowd-sourced reports against official DTI suggested retail prices.</p>
         <div class="actions anim d3">
-            <a href="/docs" class="btn-primary">Read API Docs</a>
+            <button type="button" class="btn-primary" id="open-report-btn">Report a Price</button>
+            <a href="/docs" class="btn-secondary">Read API Docs</a>
             <a href="/api/v1/commodities" class="btn-secondary">JSON Endpoint</a>
         </div>
 
         <section class="stats anim d4" aria-label="Summary metrics">
             <div class="stat">
                 <div class="stat-label">Tracked Goods</div>
-                <div class="stat-val" id="stat-goods">—</div>
+                <div class="stat-val" id="stat-goods">{{ $stats['commodities_count'] ?? 0 }}</div>
             </div>
             <div class="stat">
                 <div class="stat-label">Public Markets</div>
-                <div class="stat-val" id="stat-markets">—</div>
+                <div class="stat-val" id="stat-markets">{{ $stats['markets_count'] ?? 0 }}</div>
             </div>
             <div class="stat">
                 <div class="stat-label">Flagged (&gt;30% SRP)</div>
-                <div class="stat-val" id="stat-flagged">—</div>
+                <div class="stat-val" id="stat-flagged">{{ $stats['flagged_count'] ?? 0 }}</div>
             </div>
         </section>
 
@@ -317,9 +318,27 @@
         </section>
     </main>
     <footer>
-        <span>Bantay Presyo API · Sample data for demonstration · Built by <a href="https://aklmn.me" target="_blank" rel="noopener">aklmn</a></span>
+        <span>Bantay Presyo API · Built by <a href="https://aklmn.me" target="_blank" rel="noopener">aklmn</a></span>
         <a href="/up">Health: /up</a>
     </footer>
+
+    <dialog id="report-modal" style="margin:auto;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:12px;padding:24px;max-width:420px;width:90%;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+            <strong style="font-size:16px;">Report a Market Price</strong>
+            <button type="button" id="close-report-btn" style="background:none;border:none;color:var(--muted);cursor:pointer;font-size:18px;" aria-label="Close">×</button>
+        </div>
+        <form id="report-form" style="display:flex;flex-direction:column;gap:12px;">
+            <div id="auth-fields" style="display:flex;flex-direction:column;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--border);">
+                <input id="auth-email" type="email" placeholder="Email (verified account)" required>
+                <input id="auth-password" type="password" placeholder="Password" required>
+            </div>
+            <select id="rep-commodity" required><option value="">Select commodity</option></select>
+            <select id="rep-market" required><option value="">Select market</option></select>
+            <input id="rep-price" type="number" step="0.01" min="0.01" placeholder="Price (PHP)" required>
+            <div id="rep-status" style="font-size:13px;color:var(--muted);min-height:18px;"></div>
+            <button type="submit" class="btn-primary" style="border:none;cursor:pointer;">Submit Report</button>
+        </form>
+    </dialog>
 
     <script>
         (async function () {
@@ -505,6 +524,64 @@
                 searchEl.addEventListener('input', render);
                 catEl.addEventListener('change', render);
                 render();
+
+                const modal = document.getElementById('report-modal');
+                const repCom = document.getElementById('rep-commodity');
+                const repMkt = document.getElementById('rep-market');
+                const repStatus = document.getElementById('rep-status');
+                commodities.forEach(c => {
+                    const o = document.createElement('option');
+                    o.value = c.id;
+                    o.textContent = `${c.name} (${c.unit})`;
+                    repCom.appendChild(o);
+                });
+                markets.forEach(m => {
+                    const o = document.createElement('option');
+                    o.value = m.id;
+                    o.textContent = `${m.name} (${m.city})`;
+                    repMkt.appendChild(o);
+                });
+                document.getElementById('open-report-btn').addEventListener('click', () => modal.showModal());
+                document.getElementById('close-report-btn').addEventListener('click', () => modal.close());
+                document.getElementById('report-form').addEventListener('submit', async e => {
+                    e.preventDefault();
+                    repStatus.style.color = 'var(--muted)';
+                    repStatus.textContent = 'Submitting...';
+                    try {
+                        const loginRes = await fetch('/api/v1/auth/login', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                            body: JSON.stringify({
+                                email: document.getElementById('auth-email').value,
+                                password: document.getElementById('auth-password').value,
+                            }),
+                        });
+                        const loginJson = await loginRes.json();
+                        if (!loginRes.ok) throw new Error(loginJson.error?.message || 'Login failed');
+                        const token = loginJson.data.token;
+                        const repRes = await fetch('/api/v1/price-reports', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'Accept': 'application/json',
+                                'Authorization': `Bearer ${token}`,
+                            },
+                            body: JSON.stringify({
+                                commodity_id: Number(repCom.value),
+                                market_id: Number(repMkt.value),
+                                price: Number(document.getElementById('rep-price').value),
+                            }),
+                        });
+                        const repJson = await repRes.json();
+                        if (!repRes.ok) throw new Error(repJson.error?.message || 'Submission failed');
+                        repStatus.style.color = 'var(--good)';
+                        repStatus.textContent = repJson.data?.flagged ? 'Submitted (flagged >30% above SRP).' : 'Submitted.';
+                        setTimeout(() => location.reload(), 900);
+                    } catch (err) {
+                        repStatus.style.color = 'var(--bad)';
+                        repStatus.textContent = err.message;
+                    }
+                });
             } catch {
                 bar.style.opacity = '0';
                 wrap.innerHTML = '<div class="empty">Unable to load market data.</div>';
