@@ -220,6 +220,12 @@ Limits of the free plans:
 - There is no scheduler, so `sanctum:prune-expired` does not run. Expired tokens are still rejected; the rows just stay in the table. Delete them now and then from the SQL editor: `DELETE FROM personal_access_tokens WHERE expires_at < now() - interval '1 day';`
 - Neon's free plan has limited storage and compute. Use its restore/branching features or `pg_dump "$DB_URL"` for backups.
 
+### Daily DA prevailing prices
+
+`.github/workflows/sync-da.yml` runs `scripts/sync-da.mjs` daily at 19:00 PHT. The script discovers the current PH in Numbers JSON dataset, which extracts the Department of Agriculture's Daily Price Index PDFs, maps seven tracked commodities, and posts the last seven days of NCR-wide prevailing prices under the aggregate market “Selected NCR wet markets.” Existing commodity/date reports are skipped, so reruns do not duplicate data. It needs the `BANTAY_API_TOKEN` GitHub Actions secret for a verified API user.
+
+Source: Department of Agriculture Bantay Presyo Daily Price Index, extracted by [PH in Numbers](https://phinnumbers.com/sources/). Canned sardines and instant noodles are DTI-monitored goods and are not in this DA dataset.
+
 ## Tests
 
 The tests run against PostgreSQL, using the `bantay_presyo_test` database. Docker Compose creates it when the database volume is first initialized.
