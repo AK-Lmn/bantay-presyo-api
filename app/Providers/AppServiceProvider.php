@@ -6,10 +6,7 @@ use App\Models\User;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Foundation\Events\DiagnosingHealth;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
@@ -37,7 +34,8 @@ class AppServiceProvider extends ServiceProvider
         ResetPassword::createUrlUsing(fn (User $user, string $token) => rtrim((string) config('app.frontend_url'), '/')
             .'/reset-password?'.http_build_query(['token' => $token, 'email' => $user->getEmailForPasswordReset()]));
 
-        // Make /up fail when the database is unreachable.
-        Event::listen(DiagnosingHealth::class, fn () => DB::connection()->getPdo());
+        // /up intentionally does not touch the database: UptimeRobot hits it
+        // every 5 minutes, and a DB check keeps Neon compute awake 24/7,
+        // burning the free-tier CU-hour allowance.
     }
 }
