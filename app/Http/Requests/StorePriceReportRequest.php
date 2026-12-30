@@ -15,7 +15,7 @@ class StorePriceReportRequest extends FormRequest
             'commodity_id' => ['required', 'integer', 'exists:commodities,id'],
             'market_id' => ['required', 'integer', 'exists:markets,id'],
             'price' => ['required', 'numeric', 'gt:0', 'max:100000', 'decimal:0,2'],
-            'reported_at' => ['sometimes', 'date', 'before_or_equal:now'],
+            'reported_at' => ['bail', 'sometimes', 'string', 'date', EarliestDate::RULE, 'before_or_equal:now'],
         ];
     }
 

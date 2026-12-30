@@ -4,7 +4,11 @@ use App\Models\Commodity;
 use App\Models\Market;
 use App\Models\Srp;
 use App\Models\User;
+use App\Providers\AppServiceProvider;
+use Illuminate\Http\Middleware\TrustProxies;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Route;
 
 it('promotes and demotes admins from the command line', function () {
     $user = User::factory()->create(['email' => 'ana@example.com']);
@@ -69,14 +73,15 @@ it('serves the API docs and a health check', function () {
     $this->get('/up')->assertOk();
 });
 
-it('reports unhealthy when the database is down', function () {
+// Uptime pings would otherwise keep the Neon database awake around the clock.
+it('stays healthy without touching the database', function () {
     config([
         'app.debug' => false,
         'database.connections.unreachable' => [...config('database.connections.pgsql'), 'port' => 1],
         'database.default' => 'unreachable',
     ]);
 
-    $this->get('/up')->assertServerError();
+    $this->get('/up')->assertOk();
 
     config(['database.default' => 'pgsql']);
 })->skip(fn () => DB::connection()->getDriverName() !== 'pgsql');
@@ -89,3 +94,12 @@ it('refuses to seed sample data in production', function () {
     expect(User::count())->toBe(0)
         ->and(Commodity::count())->toBe(0);
 });
+
+it('trusts forwarded client addresses only from configured proxies', function (?string $proxies, string $ip) {
+    config(['app.trusted_proxies' => $proxies]);
+    (new AppServiceProvider(app()))->boot();
+    Route::get('ip', fn (Request $request) => $request->ip());
+
+    $this->get('/ip', ['X-Forwarded-For' => '203.0.113.9'])->assertContent($ip);
+})->with([[null, '127.0.0.1'], ['*', '203.0.113.9'], ['10.0.0.1, 127.0.0.1', '203.0.113.9'], ['10.0.0.1', '127.0.0.1']])
+    ->after(fn () => TrustProxies::flushState());

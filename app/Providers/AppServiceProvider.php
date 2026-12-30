@@ -6,10 +6,12 @@ use App\Models\User;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Http\Middleware\TrustProxies;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
+use Laravel\Sanctum\Sanctum;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -20,9 +22,21 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        // Read here and not in bootstrap/app.php, which runs before .env is loaded.
+        if ($proxies = config('app.trusted_proxies')) {
+            TrustProxies::at($proxies === '*' ? '*' : array_map('trim', explode(',', $proxies)));
+        }
+
         Model::shouldBeStrict(! $this->app->isProduction());
 
         Gate::define('admin', fn (User $user) => $user->is_admin);
+
+        // Sanctum looks tokens up by the id in front, and a longer number overflows a Postgres bigint.
+        Sanctum::getAccessTokenFromRequestUsing(function (Request $request): ?string {
+            $token = (string) $request->bearerToken();
+
+            return preg_match('/^\d{1,18}\|[\w-]+$/D', $token) ? $token : null;
+        });
 
         RateLimiter::for('auth', fn (Request $request) => Limit::perMinute(10)->by($request->ip()));
 

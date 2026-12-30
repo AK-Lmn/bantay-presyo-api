@@ -2,6 +2,7 @@
 
 use App\Http\ApiExceptionRenderer;
 use App\Http\Middleware\EnsureEmailIsVerified;
+use App\Http\Middleware\RejectUnstorableText;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -16,11 +17,7 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias(['verified' => EnsureEmailIsVerified::class]);
-
-        // Set when running behind a load balancer that terminates TLS (e.g. TRUSTED_PROXIES=*).
-        if ($proxies = env('TRUSTED_PROXIES')) {
-            $middleware->trustProxies(at: $proxies === '*' ? '*' : array_map('trim', explode(',', $proxies)));
-        }
+        $middleware->api(prepend: [RejectUnstorableText::class]);
         $middleware->redirectGuestsTo(fn (Request $request) => $request->is('api/*') ? null : '/');
     })
     ->withExceptions(function (Exceptions $exceptions): void {

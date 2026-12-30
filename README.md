@@ -186,7 +186,7 @@ docker compose -f docker-compose.prod.yml up -d --build
 docker compose -f docker-compose.prod.yml exec app php artisan users:admin you@example.com
 ```
 
-On start the container caches config and routes and runs migrations. It never seeds data. The `scheduler` service runs `schedule:work`, which prunes expired tokens daily. Logs go to stderr (`docker compose logs`), and `GET /up` returns 200 only when the database is reachable, so it can be used for uptime checks.
+On start the container caches config and routes and runs migrations. It never seeds data. The `scheduler` service runs `schedule:work`, which prunes expired tokens daily. Logs go to stderr (`docker compose logs`), and `GET /up` can be used for uptime checks. It does not touch the database, so frequent pings do not keep a serverless database such as Neon awake.
 
 Back up the database with `pg_dump`, for example from a daily cron job:
 

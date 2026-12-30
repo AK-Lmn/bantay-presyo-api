@@ -23,6 +23,9 @@ class SrpController extends Controller
     #[QueryParam('per_page', 'integer', 'Max 100.', required: false, example: 20)]
     public function index(Request $request): JsonResponse
     {
+        $this->validateList($request);
+        $request->validate(['commodity_id' => ['nullable', 'integer']]);
+
         $srps = Srp::query()
             ->when($request->filled('commodity_id'), fn ($query) => $query->where('commodity_id', $request->integer('commodity_id')))
             ->orderByDesc('effective_date')

@@ -19,8 +19,8 @@ class TrendRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'from' => ['sometimes', 'date_format:Y-m-d'],
-            'to' => ['sometimes', 'date_format:Y-m-d', Rule::when($this->filled('from'), 'after_or_equal:from')],
+            'from' => ['bail', 'sometimes', 'string', 'date_format:Y-m-d', EarliestDate::RULE],
+            'to' => ['bail', 'sometimes', 'string', 'date_format:Y-m-d', EarliestDate::RULE, Rule::when(is_string($this->input('from')) && $this->filled('from'), 'after_or_equal:from')],
             'market_id' => ['sometimes', 'integer', 'exists:markets,id'],
         ];
     }

@@ -5,12 +5,12 @@
             "key": "baseUrl",
             "type": "string",
             "name": "string",
-            "value": "http:\/\/localhost:8000"
+            "value": "https:\/\/bantay-presyo-api.onrender.com"
         }
     ],
     "info": {
         "name": "Bantay Presyo API",
-        "_postman_id": "154c7d14-e92e-4405-ac4d-9405e9f346ca",
+        "_postman_id": "35feb67c-0098-4fa8-94bd-80b69270d2a8",
         "description": "Market prices of basic goods in the Philippines, compared against DTI suggested retail prices (SRP).",
         "schema": "https:\/\/schema.getpostman.com\/json\/collection\/v2.1.0\/collection.json"
     },
@@ -41,7 +41,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"name\":\"b\",\"email\":\"zbailey@example.net\",\"password\":\"|]|{+-\",\"device_name\":\"v\"}"
+                            "raw": "{\"name\":\"Maria Santos\",\"email\":\"maria@example.com\",\"password\":\"correct-horse\",\"password_confirmation\":\"correct-horse\",\"device_name\":\"laptop\"}"
                         },
                         "description": "",
                         "auth": {
@@ -134,7 +134,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"token\":\"architecto\",\"email\":\"zbailey@example.net\",\"password\":\"|]|{+-\"}"
+                            "raw": "{\"token\":\"abc123\",\"email\":\"maria@example.com\",\"password\":\"correct-horse\",\"password_confirmation\":\"correct-horse\"}"
                         },
                         "description": "Logs the user out of every device.",
                         "auth": {
@@ -332,6 +332,14 @@
                                     "value": "application\/json"
                                 },
                                 {
+                                    "key": "x-ratelimit-limit",
+                                    "value": "60"
+                                },
+                                {
+                                    "key": "x-ratelimit-remaining",
+                                    "value": "59"
+                                },
+                                {
                                     "key": "access-control-allow-origin",
                                     "value": "*"
                                 }
@@ -388,12 +396,20 @@
                                     "value": "application\/json"
                                 },
                                 {
+                                    "key": "x-ratelimit-limit",
+                                    "value": "60"
+                                },
+                                {
+                                    "key": "x-ratelimit-remaining",
+                                    "value": "59"
+                                },
+                                {
                                     "key": "access-control-allow-origin",
                                     "value": "*"
                                 }
                             ],
                             "code": 200,
-                            "body": "{\"data\":{\"id\":1,\"name\":\"Well-milled rice\",\"category\":\"Rice\",\"unit\":\"kg\",\"created_at\":\"2026-11-04T18:17:18Z\",\"updated_at\":\"2026-11-04T18:17:18Z\"}}",
+                            "body": "{\"data\":{\"id\":1,\"name\":\"Well-milled rice\",\"category\":\"Rice\",\"unit\":\"kg\",\"created_at\":\"2026-12-30T06:42:23Z\",\"updated_at\":\"2026-12-30T06:42:23Z\"}}",
                             "name": ""
                         }
                     ]
@@ -407,14 +423,14 @@
                             "query": [
                                 {
                                     "key": "from",
-                                    "value": "2026-10-30",
-                                    "description": "Start date (inclusive). Defaults to 29 days before `to`. Must be a valid date in the format Y-m-d.",
+                                    "value": "2026-12-24",
+                                    "description": "Start date (inclusive). Defaults to 29 days before `to`. Must be a valid date in the format Y-m-d. Must be a date after or equal to 1900-01-01.",
                                     "disabled": false
                                 },
                                 {
                                     "key": "to",
-                                    "value": "2026-11-05",
-                                    "description": "End date (inclusive). Defaults to today. Must be a valid date in the format Y-m-d.",
+                                    "value": "2026-12-30",
+                                    "description": "End date (inclusive). Defaults to today. Must be a valid date in the format Y-m-d. Must be a date after or equal to 1900-01-01.",
                                     "disabled": false
                                 },
                                 {
@@ -424,7 +440,7 @@
                                     "disabled": false
                                 }
                             ],
-                            "raw": "{{baseUrl}}\/api\/v1\/commodities\/:commodity_id\/trend?from=2026-10-30&to=2026-11-05&market_id=1",
+                            "raw": "{{baseUrl}}\/api\/v1\/commodities\/:commodity_id\/trend?from=2026-12-24&to=2026-12-30&market_id=1",
                             "variable": [
                                 {
                                     "id": "commodity_id",
@@ -463,12 +479,20 @@
                                     "value": "application\/json"
                                 },
                                 {
+                                    "key": "x-ratelimit-limit",
+                                    "value": "60"
+                                },
+                                {
+                                    "key": "x-ratelimit-remaining",
+                                    "value": "59"
+                                },
+                                {
                                     "key": "access-control-allow-origin",
                                     "value": "*"
                                 }
                             ],
                             "code": 200,
-                            "body": "{\"data\":{\"commodity_id\":1,\"market_id\":1,\"from\":\"2026-10-30\",\"to\":\"2026-11-05\",\"days\":[{\"date\":\"2026-10-30\",\"average\":46.01,\"min\":46.01,\"max\":46.01,\"report_count\":1},{\"date\":\"2026-11-02\",\"average\":45.15,\"min\":45.15,\"max\":45.15,\"report_count\":1},{\"date\":\"2026-11-03\",\"average\":43.43,\"min\":43.43,\"max\":43.43,\"report_count\":1},{\"date\":\"2026-11-04\",\"average\":57.19,\"min\":57.19,\"max\":57.19,\"report_count\":1}]}}",
+                            "body": "{\"data\":{\"commodity_id\":1,\"market_id\":1,\"from\":\"2026-12-24\",\"to\":\"2026-12-30\",\"days\":[{\"date\":\"2026-12-26\",\"average\":45.58,\"min\":45.58,\"max\":45.58,\"report_count\":1},{\"date\":\"2026-12-28\",\"average\":56.76,\"min\":56.76,\"max\":56.76,\"report_count\":1},{\"date\":\"2026-12-30\",\"average\":39.56,\"min\":39.56,\"max\":39.56,\"report_count\":1}]}}",
                             "name": ""
                         }
                     ]
@@ -532,12 +556,20 @@
                                     "value": "application\/json"
                                 },
                                 {
+                                    "key": "x-ratelimit-limit",
+                                    "value": "60"
+                                },
+                                {
+                                    "key": "x-ratelimit-remaining",
+                                    "value": "59"
+                                },
+                                {
                                     "key": "access-control-allow-origin",
                                     "value": "*"
                                 }
                             ],
                             "code": 200,
-                            "body": "{\"data\":{\"commodity_id\":1,\"market_id\":1,\"window\":{\"from\":\"2026-10-30\",\"to\":\"2026-11-05\",\"days\":7},\"average_price\":47.95,\"report_count\":4,\"srp\":{\"price\":43,\"effective_date\":\"2026-10-05\"},\"difference\":4.95,\"percent_difference\":11.51,\"status\":\"above_srp\"}}",
+                            "body": "{\"data\":{\"commodity_id\":1,\"market_id\":1,\"window\":{\"from\":\"2026-12-24\",\"to\":\"2026-12-30\",\"days\":7},\"average_price\":51.17,\"median_price\":51.17,\"report_count\":2,\"srp\":{\"price\":43,\"effective_date\":\"2026-11-30\"},\"difference\":8.17,\"percent_difference\":19,\"status\":\"above_srp\"}}",
                             "name": ""
                         }
                     ]
@@ -708,12 +740,20 @@
                                     "value": "application\/json"
                                 },
                                 {
+                                    "key": "x-ratelimit-limit",
+                                    "value": "60"
+                                },
+                                {
+                                    "key": "x-ratelimit-remaining",
+                                    "value": "59"
+                                },
+                                {
                                     "key": "access-control-allow-origin",
                                     "value": "*"
                                 }
                             ],
                             "code": 200,
-                            "body": "{\"data\":[{\"id\":1,\"name\":\"Commonwealth Market\",\"city\":\"Quezon City\",\"region\":\"NCR\",\"created_at\":\"2026-11-04T18:17:18Z\",\"updated_at\":\"2026-11-04T18:17:18Z\"},{\"id\":2,\"name\":\"Mega Q-Mart\",\"city\":\"Quezon City\",\"region\":\"NCR\",\"created_at\":\"2026-11-04T18:17:18Z\",\"updated_at\":\"2026-11-04T18:17:18Z\"}],\"meta\":{\"page\":1,\"per_page\":20,\"total\":2}}",
+                            "body": "{\"data\":[{\"id\":2,\"name\":\"Commonwealth Market\",\"city\":\"Quezon City\",\"region\":\"NCR\",\"created_at\":\"2026-12-30T06:42:23Z\",\"updated_at\":\"2026-12-30T06:42:23Z\"},{\"id\":3,\"name\":\"Mega Q-Mart\",\"city\":\"Quezon City\",\"region\":\"NCR\",\"created_at\":\"2026-12-30T06:42:23Z\",\"updated_at\":\"2026-12-30T06:42:23Z\"}],\"meta\":{\"page\":1,\"per_page\":20,\"total\":2}}",
                             "name": ""
                         }
                     ]
@@ -764,12 +804,20 @@
                                     "value": "application\/json"
                                 },
                                 {
+                                    "key": "x-ratelimit-limit",
+                                    "value": "60"
+                                },
+                                {
+                                    "key": "x-ratelimit-remaining",
+                                    "value": "59"
+                                },
+                                {
                                     "key": "access-control-allow-origin",
                                     "value": "*"
                                 }
                             ],
                             "code": 200,
-                            "body": "{\"data\":{\"id\":1,\"name\":\"Commonwealth Market\",\"city\":\"Quezon City\",\"region\":\"NCR\",\"created_at\":\"2026-11-04T18:17:18Z\",\"updated_at\":\"2026-11-04T18:17:18Z\"}}",
+                            "body": "{\"data\":{\"id\":1,\"name\":\"Selected NCR wet markets\",\"city\":\"Metro Manila\",\"region\":\"NCR\",\"created_at\":\"2026-12-30T06:42:23Z\",\"updated_at\":\"2026-12-30T06:42:23Z\"}}",
                             "name": ""
                         }
                     ]
@@ -916,7 +964,10 @@
                                 "value": "application\/json"
                             }
                         ],
-                        "body": null,
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"commodity_id\":16}"
+                        },
                         "description": "",
                         "auth": {
                             "type": "noauth"
@@ -934,12 +985,20 @@
                                     "value": "application\/json"
                                 },
                                 {
+                                    "key": "x-ratelimit-limit",
+                                    "value": "60"
+                                },
+                                {
+                                    "key": "x-ratelimit-remaining",
+                                    "value": "59"
+                                },
+                                {
                                     "key": "access-control-allow-origin",
                                     "value": "*"
                                 }
                             ],
                             "code": 200,
-                            "body": "{\"data\":[{\"id\":2,\"commodity_id\":1,\"price\":43,\"effective_date\":\"2026-10-05\",\"created_at\":\"2026-11-04T18:17:18Z\"},{\"id\":1,\"commodity_id\":1,\"price\":45,\"effective_date\":\"2026-08-06\",\"created_at\":\"2026-11-04T18:17:18Z\"}],\"meta\":{\"page\":1,\"per_page\":20,\"total\":2}}",
+                            "body": "{\"data\":[],\"meta\":{\"page\":1,\"per_page\":20,\"total\":0}}",
                             "name": ""
                         }
                     ]
@@ -966,7 +1025,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"commodity_id\":16,\"price\":22,\"effective_date\":\"2026-11-05\"}"
+                            "raw": "{\"commodity_id\":16,\"price\":22,\"effective_date\":\"1964-10-28\"}"
                         },
                         "description": ""
                     },
@@ -999,7 +1058,7 @@
                                     "key": "effective_date",
                                     "value": "2026-11-01",
                                     "type": "text",
-                                    "description": "Used for rows without an `effective_date`. Must be a valid date in the format <code>Y-m-d<\/code>."
+                                    "description": "Used for rows without an `effective_date`. Must be a valid date in the format <code>Y-m-d<\/code>. Must be a date after or equal to <code>1900-01-01<\/code>."
                                 },
                                 {
                                     "key": "file",
@@ -1072,20 +1131,20 @@
                                 },
                                 {
                                     "key": "from",
-                                    "value": "2026-10-30",
-                                    "description": "Earliest report date (inclusive). Must be a valid date in the format Y-m-d.",
+                                    "value": "2026-12-24",
+                                    "description": "Earliest report date (inclusive). Must be a valid date in the format Y-m-d. Must be a date after or equal to 1900-01-01.",
                                     "disabled": false
                                 },
                                 {
                                     "key": "to",
-                                    "value": "2026-11-05",
-                                    "description": "Latest report date (inclusive). Must be a valid date in the format Y-m-d.",
+                                    "value": "2026-12-30",
+                                    "description": "Latest report date (inclusive). Must be a valid date in the format Y-m-d. Must be a date after or equal to 1900-01-01.",
                                     "disabled": false
                                 },
                                 {
                                     "key": "page",
                                     "value": "1",
-                                    "description": "Must be at least 1.",
+                                    "description": "Must be between 1 and 1000000.",
                                     "disabled": false
                                 },
                                 {
@@ -1107,7 +1166,7 @@
                                     "disabled": true
                                 }
                             ],
-                            "raw": "{{baseUrl}}\/api\/v1\/price-reports?commodity_id=1&market_id=1&from=2026-10-30&to=2026-11-05&page=1&per_page=20&flagged=1&include_hidden="
+                            "raw": "{{baseUrl}}\/api\/v1\/price-reports?commodity_id=1&market_id=1&from=2026-12-24&to=2026-12-30&page=1&per_page=20&flagged=1&include_hidden="
                         },
                         "method": "GET",
                         "header": [
@@ -1138,12 +1197,84 @@
                                     "value": "application\/json"
                                 },
                                 {
+                                    "key": "x-ratelimit-limit",
+                                    "value": "60"
+                                },
+                                {
+                                    "key": "x-ratelimit-remaining",
+                                    "value": "59"
+                                },
+                                {
                                     "key": "access-control-allow-origin",
                                     "value": "*"
                                 }
                             ],
                             "code": 200,
-                            "body": "{\"data\":[],\"meta\":{\"page\":1,\"per_page\":20,\"total\":0}}",
+                            "body": "{\"data\":[{\"id\":82,\"price\":56.76,\"srp_price\":43,\"flagged\":true,\"reported_at\":\"2026-12-28T11:55:00Z\",\"commodity\":{\"id\":1,\"name\":\"Well-milled rice\",\"category\":\"Rice\",\"unit\":\"kg\",\"created_at\":\"2026-12-30T06:42:23Z\",\"updated_at\":\"2026-12-30T06:42:23Z\"},\"market\":{\"id\":1,\"name\":\"Selected NCR wet markets\",\"city\":\"Metro Manila\",\"region\":\"NCR\",\"created_at\":\"2026-12-30T06:42:23Z\",\"updated_at\":\"2026-12-30T06:42:23Z\"},\"user_id\":2,\"hidden_at\":null,\"created_at\":\"2026-12-28T11:55:00Z\"}],\"meta\":{\"page\":1,\"per_page\":20,\"total\":1}}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Get a single price report",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/price-reports\/:priceReport_id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/price-reports\/:priceReport_id",
+                            "variable": [
+                                {
+                                    "id": "priceReport_id",
+                                    "key": "priceReport_id",
+                                    "value": 1,
+                                    "description": "The ID of the priceReport."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "Returns details for one price report. Hidden reports return 404 unless requested by an admin.",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "x-ratelimit-limit",
+                                    "value": "60"
+                                },
+                                {
+                                    "key": "x-ratelimit-remaining",
+                                    "value": "59"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 200,
+                            "body": "{\"data\":{\"id\":1,\"price\":49.02,\"srp_price\":43,\"flagged\":false,\"reported_at\":\"2026-12-01T13:17:00Z\",\"commodity\":{\"id\":1,\"name\":\"Well-milled rice\",\"category\":\"Rice\",\"unit\":\"kg\",\"created_at\":\"2026-12-30T06:42:23Z\",\"updated_at\":\"2026-12-30T06:42:23Z\"},\"market\":{\"id\":1,\"name\":\"Selected NCR wet markets\",\"city\":\"Metro Manila\",\"region\":\"NCR\",\"created_at\":\"2026-12-30T06:42:23Z\",\"updated_at\":\"2026-12-30T06:42:23Z\"},\"user_id\":2,\"hidden_at\":null,\"created_at\":\"2026-12-01T13:17:00Z\"}}",
                             "name": ""
                         }
                     ]
@@ -1170,7 +1301,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"commodity_id\":1,\"market_id\":1,\"price\":52.5,\"reported_at\":\"2026-11-05T04:27:26Z\"}"
+                            "raw": "{\"commodity_id\":1,\"market_id\":1,\"price\":52.5,\"reported_at\":\"2026-12-30T05:42:24Z\"}"
                         },
                         "description": "Requires a verified email. `reported_at` defaults to now and cannot be in the future.\nReports more than 30% above the SRP in effect at `reported_at` come back with `flagged: true`.\nLimited to 10 reports a minute and 200 a day per user."
                     },
@@ -1244,6 +1375,47 @@
                         "description": "Admins only."
                     },
                     "response": []
+                }
+            ]
+        },
+        {
+            "name": "Stats",
+            "description": "Public summary counts for tracked commodities, markets, and reports.",
+            "item": [
+                {
+                    "name": "Get summary statistics",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/stats",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/stats"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "Returns total counts of tracked commodities, public markets, visible price reports, and flagged reports.",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\"data\":{\"commodities_count\":9,\"markets_count\":5,\"reports_count\":18,\"flagged_count\":0}}",
+                            "name": ""
+                        }
+                    ]
                 }
             ]
         }
