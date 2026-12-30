@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
     <meta charset="utf-8">
@@ -171,6 +171,9 @@
                                                     <li class="tocify-item level-2" data-unique="price-reports-GETapi-v1-price-reports">
                                 <a href="#price-reports-GETapi-v1-price-reports">List price reports</a>
                             </li>
+                                                                                <li class="tocify-item level-2" data-unique="price-reports-GETapi-v1-price-reports--priceReport_id-">
+                                <a href="#price-reports-GETapi-v1-price-reports--priceReport_id-">Get a single price report</a>
+                            </li>
                                                                                 <li class="tocify-item level-2" data-unique="price-reports-POSTapi-v1-price-reports">
                                 <a href="#price-reports-POSTapi-v1-price-reports">Submit a price report</a>
                             </li>
@@ -182,16 +185,26 @@
                             </li>
                                                                         </ul>
                             </ul>
+                    <ul id="tocify-header-stats" class="tocify-header">
+                <li class="tocify-item level-1" data-unique="stats">
+                    <a href="#stats">Stats</a>
+                </li>
+                                    <ul id="tocify-subheader-stats" class="tocify-subheader">
+                                                    <li class="tocify-item level-2" data-unique="stats-GETapi-v1-stats">
+                                <a href="#stats-GETapi-v1-stats">Get summary statistics</a>
+                            </li>
+                                                                        </ul>
+                            </ul>
             </div>
 
     <ul class="toc-footer" id="toc-footer">
                     <li style="padding-bottom: 5px;"><a href="{{ route("scribe.postman") }}">View Postman collection</a></li>
                             <li style="padding-bottom: 5px;"><a href="{{ route("scribe.openapi") }}">View OpenAPI spec</a></li>
-                <li><a href="http://github.com/knuckleswtf/scribe">Documentation powered by Scribe âœ</a></li>
+                <li><a href="http://github.com/knuckleswtf/scribe">Documentation powered by Scribe ✍</a></li>
     </ul>
 
     <ul class="toc-footer" id="last-updated">
-        <li>Last updated: November 5, 2026</li>
+        <li>Last updated: December 30, 2026</li>
     </ul>
 </div>
 
@@ -241,10 +254,11 @@ Timestamps are ISO 8601 in UTC. Dates (`from`, `to`, `effective_date`) use `YYYY
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
-    \"name\": \"b\",
-    \"email\": \"zbailey@example.net\",
-    \"password\": \"|]|{+-\",
-    \"device_name\": \"v\"
+    \"name\": \"Maria Santos\",
+    \"email\": \"maria@example.com\",
+    \"password\": \"correct-horse\",
+    \"password_confirmation\": \"correct-horse\",
+    \"device_name\": \"laptop\"
 }"
 </code></pre></div>
 
@@ -260,10 +274,11 @@ const headers = {
 };
 
 let body = {
-    "name": "b",
-    "email": "zbailey@example.net",
-    "password": "|]|{+-",
-    "device_name": "v"
+    "name": "Maria Santos",
+    "email": "maria@example.com",
+    "password": "correct-horse",
+    "password_confirmation": "correct-horse",
+    "device_name": "laptop"
 };
 
 fetch(url, {
@@ -303,19 +318,19 @@ You can check the Dev Tools console for debugging information.</code></pre>
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-tryout-POSTapi-v1-auth-register"
-                    onclick="tryItOut('POSTapi-v1-auth-register');">Try it out âš¡
+                    onclick="tryItOut('POSTapi-v1-auth-register');">Try it out ⚡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-canceltryout-POSTapi-v1-auth-register"
-                    onclick="cancelTryOut('POSTapi-v1-auth-register');" hidden>Cancel ðŸ›‘
+                    onclick="cancelTryOut('POSTapi-v1-auth-register');" hidden>Cancel 🛑
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-executetryout-POSTapi-v1-auth-register"
-                    data-initial-text="Send Request ðŸ’¥"
-                    data-loading-text="â± Sending..."
-                    hidden>Send Request ðŸ’¥
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
             </button>
             </h3>
             <p>
@@ -355,10 +370,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="name"                data-endpoint="POSTapi-v1-auth-register"
-               value="b"
+               value="Maria Santos"
                data-component="body">
     <br>
-<p>Must not be greater than 255 characters. Example: <code>b</code></p>
+<p>Display name. Must not be greater than 255 characters. Example: <code>Maria Santos</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>email</code></b>&nbsp;&nbsp;
@@ -367,10 +382,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="email"                data-endpoint="POSTapi-v1-auth-register"
-               value="zbailey@example.net"
+               value="maria@example.com"
                data-component="body">
     <br>
-<p>Must be a valid email address. Must not be greater than 255 characters. Example: <code>zbailey@example.net</code></p>
+<p>Must be a valid email address. Must not be greater than 255 characters. Example: <code>maria@example.com</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>password</code></b>&nbsp;&nbsp;
@@ -379,10 +394,22 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="password"                data-endpoint="POSTapi-v1-auth-register"
-               value="|]|{+-"
+               value="correct-horse"
                data-component="body">
     <br>
-<p>Example: <code>|]|{+-</code></p>
+<p>At least 8 characters and at most 72 bytes. Example: <code>correct-horse</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>password_confirmation</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="password_confirmation"                data-endpoint="POSTapi-v1-auth-register"
+               value="correct-horse"
+               data-component="body">
+    <br>
+<p>The same password again. Example: <code>correct-horse</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>device_name</code></b>&nbsp;&nbsp;
@@ -391,10 +418,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="device_name"                data-endpoint="POSTapi-v1-auth-register"
-               value="v"
+               value="laptop"
                data-component="body">
     <br>
-<p>Must not be greater than 100 characters. Example: <code>v</code></p>
+<p>Label for the token. Defaults to <code>api</code>. Must not be greater than 100 characters. Example: <code>laptop</code></p>
         </div>
         </form>
 
@@ -475,19 +502,19 @@ You can check the Dev Tools console for debugging information.</code></pre>
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-tryout-POSTapi-v1-auth-login"
-                    onclick="tryItOut('POSTapi-v1-auth-login');">Try it out âš¡
+                    onclick="tryItOut('POSTapi-v1-auth-login');">Try it out ⚡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-canceltryout-POSTapi-v1-auth-login"
-                    onclick="cancelTryOut('POSTapi-v1-auth-login');" hidden>Cancel ðŸ›‘
+                    onclick="cancelTryOut('POSTapi-v1-auth-login');" hidden>Cancel 🛑
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-executetryout-POSTapi-v1-auth-login"
-                    data-initial-text="Send Request ðŸ’¥"
-                    data-loading-text="â± Sending..."
-                    hidden>Send Request ðŸ’¥
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
             </button>
             </h3>
             <p>
@@ -632,19 +659,19 @@ You can check the Dev Tools console for debugging information.</code></pre>
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-tryout-POSTapi-v1-auth-forgot-password"
-                    onclick="tryItOut('POSTapi-v1-auth-forgot-password');">Try it out âš¡
+                    onclick="tryItOut('POSTapi-v1-auth-forgot-password');">Try it out ⚡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-canceltryout-POSTapi-v1-auth-forgot-password"
-                    onclick="cancelTryOut('POSTapi-v1-auth-forgot-password');" hidden>Cancel ðŸ›‘
+                    onclick="cancelTryOut('POSTapi-v1-auth-forgot-password');" hidden>Cancel 🛑
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-executetryout-POSTapi-v1-auth-forgot-password"
-                    data-initial-text="Send Request ðŸ’¥"
-                    data-loading-text="â± Sending..."
-                    hidden>Send Request ðŸ’¥
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
             </button>
             </h3>
             <p>
@@ -708,9 +735,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
-    \"token\": \"architecto\",
-    \"email\": \"zbailey@example.net\",
-    \"password\": \"|]|{+-\"
+    \"token\": \"abc123\",
+    \"email\": \"maria@example.com\",
+    \"password\": \"correct-horse\",
+    \"password_confirmation\": \"correct-horse\"
 }"
 </code></pre></div>
 
@@ -726,9 +754,10 @@ const headers = {
 };
 
 let body = {
-    "token": "architecto",
-    "email": "zbailey@example.net",
-    "password": "|]|{+-"
+    "token": "abc123",
+    "email": "maria@example.com",
+    "password": "correct-horse",
+    "password_confirmation": "correct-horse"
 };
 
 fetch(url, {
@@ -768,19 +797,19 @@ You can check the Dev Tools console for debugging information.</code></pre>
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-tryout-POSTapi-v1-auth-reset-password"
-                    onclick="tryItOut('POSTapi-v1-auth-reset-password');">Try it out âš¡
+                    onclick="tryItOut('POSTapi-v1-auth-reset-password');">Try it out ⚡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-canceltryout-POSTapi-v1-auth-reset-password"
-                    onclick="cancelTryOut('POSTapi-v1-auth-reset-password');" hidden>Cancel ðŸ›‘
+                    onclick="cancelTryOut('POSTapi-v1-auth-reset-password');" hidden>Cancel 🛑
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-executetryout-POSTapi-v1-auth-reset-password"
-                    data-initial-text="Send Request ðŸ’¥"
-                    data-loading-text="â± Sending..."
-                    hidden>Send Request ðŸ’¥
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
             </button>
             </h3>
             <p>
@@ -820,10 +849,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="token"                data-endpoint="POSTapi-v1-auth-reset-password"
-               value="architecto"
+               value="abc123"
                data-component="body">
     <br>
-<p>Example: <code>architecto</code></p>
+<p>Token from the reset link. Example: <code>abc123</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>email</code></b>&nbsp;&nbsp;
@@ -832,10 +861,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="email"                data-endpoint="POSTapi-v1-auth-reset-password"
-               value="zbailey@example.net"
+               value="maria@example.com"
                data-component="body">
     <br>
-<p>Must be a valid email address. Example: <code>zbailey@example.net</code></p>
+<p>Must be a valid email address. Example: <code>maria@example.com</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>password</code></b>&nbsp;&nbsp;
@@ -844,10 +873,22 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="password"                data-endpoint="POSTapi-v1-auth-reset-password"
-               value="|]|{+-"
+               value="correct-horse"
                data-component="body">
     <br>
-<p>Example: <code>|]|{+-</code></p>
+<p>At least 8 characters and at most 72 bytes. Example: <code>correct-horse</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>password_confirmation</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="password_confirmation"                data-endpoint="POSTapi-v1-auth-reset-password"
+               value="correct-horse"
+               data-component="body">
+    <br>
+<p>The same password again. Example: <code>correct-horse</code></p>
         </div>
         </form>
 
@@ -939,19 +980,19 @@ You can check the Dev Tools console for debugging information.</code></pre>
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-tryout-GETapi-v1-auth-email-verify--id---hash-"
-                    onclick="tryItOut('GETapi-v1-auth-email-verify--id---hash-');">Try it out âš¡
+                    onclick="tryItOut('GETapi-v1-auth-email-verify--id---hash-');">Try it out ⚡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-canceltryout-GETapi-v1-auth-email-verify--id---hash-"
-                    onclick="cancelTryOut('GETapi-v1-auth-email-verify--id---hash-');" hidden>Cancel ðŸ›‘
+                    onclick="cancelTryOut('GETapi-v1-auth-email-verify--id---hash-');" hidden>Cancel 🛑
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-executetryout-GETapi-v1-auth-email-verify--id---hash-"
-                    data-initial-text="Send Request ðŸ’¥"
-                    data-loading-text="â± Sending..."
-                    hidden>Send Request ðŸ’¥
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
             </button>
             </h3>
             <p>
@@ -1078,19 +1119,19 @@ You can check the Dev Tools console for debugging information.</code></pre>
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-tryout-POSTapi-v1-auth-logout"
-                    onclick="tryItOut('POSTapi-v1-auth-logout');">Try it out âš¡
+                    onclick="tryItOut('POSTapi-v1-auth-logout');">Try it out ⚡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-canceltryout-POSTapi-v1-auth-logout"
-                    onclick="cancelTryOut('POSTapi-v1-auth-logout');" hidden>Cancel ðŸ›‘
+                    onclick="cancelTryOut('POSTapi-v1-auth-logout');" hidden>Cancel 🛑
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-executetryout-POSTapi-v1-auth-logout"
-                    data-initial-text="Send Request ðŸ’¥"
-                    data-loading-text="â± Sending..."
-                    hidden>Send Request ðŸ’¥
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
             </button>
             </h3>
             <p>
@@ -1204,19 +1245,19 @@ You can check the Dev Tools console for debugging information.</code></pre>
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-tryout-POSTapi-v1-auth-email-verification-notification"
-                    onclick="tryItOut('POSTapi-v1-auth-email-verification-notification');">Try it out âš¡
+                    onclick="tryItOut('POSTapi-v1-auth-email-verification-notification');">Try it out ⚡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-canceltryout-POSTapi-v1-auth-email-verification-notification"
-                    onclick="cancelTryOut('POSTapi-v1-auth-email-verification-notification');" hidden>Cancel ðŸ›‘
+                    onclick="cancelTryOut('POSTapi-v1-auth-email-verification-notification');" hidden>Cancel 🛑
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-executetryout-POSTapi-v1-auth-email-verification-notification"
-                    data-initial-text="Send Request ðŸ’¥"
-                    data-loading-text="â± Sending..."
-                    hidden>Send Request ðŸ’¥
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
             </button>
             </h3>
             <p>
@@ -1321,6 +1362,8 @@ fetch(url, {
             </summary>
             <pre><code class="language-http">cache-control: no-cache, private
 content-type: application/json
+x-ratelimit-limit: 60
+x-ratelimit-remaining: 59
 access-control-allow-origin: *
  </code></pre></details>         <pre>
 
@@ -1361,19 +1404,19 @@ You can check the Dev Tools console for debugging information.</code></pre>
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-tryout-GETapi-v1-commodities"
-                    onclick="tryItOut('GETapi-v1-commodities');">Try it out âš¡
+                    onclick="tryItOut('GETapi-v1-commodities');">Try it out ⚡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-canceltryout-GETapi-v1-commodities"
-                    onclick="cancelTryOut('GETapi-v1-commodities');" hidden>Cancel ðŸ›‘
+                    onclick="cancelTryOut('GETapi-v1-commodities');" hidden>Cancel 🛑
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-executetryout-GETapi-v1-commodities"
-                    data-initial-text="Send Request ðŸ’¥"
-                    data-loading-text="â± Sending..."
-                    hidden>Send Request ðŸ’¥
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
             </button>
             </h3>
             <p>
@@ -1502,6 +1545,8 @@ fetch(url, {
             </summary>
             <pre><code class="language-http">cache-control: no-cache, private
 content-type: application/json
+x-ratelimit-limit: 60
+x-ratelimit-remaining: 59
 access-control-allow-origin: *
  </code></pre></details>         <pre>
 
@@ -1511,8 +1556,8 @@ access-control-allow-origin: *
         &quot;name&quot;: &quot;Well-milled rice&quot;,
         &quot;category&quot;: &quot;Rice&quot;,
         &quot;unit&quot;: &quot;kg&quot;,
-        &quot;created_at&quot;: &quot;2026-11-04T18:17:18Z&quot;,
-        &quot;updated_at&quot;: &quot;2026-11-04T18:17:18Z&quot;
+        &quot;created_at&quot;: &quot;2026-12-30T06:33:01Z&quot;,
+        &quot;updated_at&quot;: &quot;2026-12-30T06:33:01Z&quot;
     }
 }</code>
  </pre>
@@ -1544,19 +1589,19 @@ You can check the Dev Tools console for debugging information.</code></pre>
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-tryout-GETapi-v1-commodities--commodity_id-"
-                    onclick="tryItOut('GETapi-v1-commodities--commodity_id-');">Try it out âš¡
+                    onclick="tryItOut('GETapi-v1-commodities--commodity_id-');">Try it out ⚡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-canceltryout-GETapi-v1-commodities--commodity_id-"
-                    onclick="cancelTryOut('GETapi-v1-commodities--commodity_id-');" hidden>Cancel ðŸ›‘
+                    onclick="cancelTryOut('GETapi-v1-commodities--commodity_id-');" hidden>Cancel 🛑
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-executetryout-GETapi-v1-commodities--commodity_id-"
-                    data-initial-text="Send Request ðŸ’¥"
-                    data-loading-text="â± Sending..."
-                    hidden>Send Request ðŸ’¥
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
             </button>
             </h3>
             <p>
@@ -1616,7 +1661,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "https://bantay-presyo-api.onrender.com/api/v1/commodities/1/trend?from=2026-10-30&amp;to=2026-11-05&amp;market_id=1" \
+    --get "https://bantay-presyo-api.onrender.com/api/v1/commodities/1/trend?from=2026-12-24&amp;to=2026-12-30&amp;market_id=1" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
@@ -1627,8 +1672,8 @@ You can check the Dev Tools console for debugging information.</code></pre>
 );
 
 const params = {
-    "from": "2026-10-30",
-    "to": "2026-11-05",
+    "from": "2026-12-24",
+    "to": "2026-12-30",
     "market_id": "1",
 };
 Object.keys(params)
@@ -1657,6 +1702,8 @@ fetch(url, {
             </summary>
             <pre><code class="language-http">cache-control: no-cache, private
 content-type: application/json
+x-ratelimit-limit: 60
+x-ratelimit-remaining: 59
 access-control-allow-origin: *
  </code></pre></details>         <pre>
 
@@ -1664,35 +1711,28 @@ access-control-allow-origin: *
     &quot;data&quot;: {
         &quot;commodity_id&quot;: 1,
         &quot;market_id&quot;: 1,
-        &quot;from&quot;: &quot;2026-10-30&quot;,
-        &quot;to&quot;: &quot;2026-11-05&quot;,
+        &quot;from&quot;: &quot;2026-12-24&quot;,
+        &quot;to&quot;: &quot;2026-12-30&quot;,
         &quot;days&quot;: [
             {
-                &quot;date&quot;: &quot;2026-10-30&quot;,
-                &quot;average&quot;: 46.01,
-                &quot;min&quot;: 46.01,
-                &quot;max&quot;: 46.01,
+                &quot;date&quot;: &quot;2026-12-26&quot;,
+                &quot;average&quot;: 45.58,
+                &quot;min&quot;: 45.58,
+                &quot;max&quot;: 45.58,
                 &quot;report_count&quot;: 1
             },
             {
-                &quot;date&quot;: &quot;2026-11-02&quot;,
-                &quot;average&quot;: 45.15,
-                &quot;min&quot;: 45.15,
-                &quot;max&quot;: 45.15,
+                &quot;date&quot;: &quot;2026-12-28&quot;,
+                &quot;average&quot;: 56.76,
+                &quot;min&quot;: 56.76,
+                &quot;max&quot;: 56.76,
                 &quot;report_count&quot;: 1
             },
             {
-                &quot;date&quot;: &quot;2026-11-03&quot;,
-                &quot;average&quot;: 43.43,
-                &quot;min&quot;: 43.43,
-                &quot;max&quot;: 43.43,
-                &quot;report_count&quot;: 1
-            },
-            {
-                &quot;date&quot;: &quot;2026-11-04&quot;,
-                &quot;average&quot;: 57.19,
-                &quot;min&quot;: 57.19,
-                &quot;max&quot;: 57.19,
+                &quot;date&quot;: &quot;2026-12-30&quot;,
+                &quot;average&quot;: 39.56,
+                &quot;min&quot;: 39.56,
+                &quot;max&quot;: 39.56,
                 &quot;report_count&quot;: 1
             }
         ]
@@ -1727,19 +1767,19 @@ You can check the Dev Tools console for debugging information.</code></pre>
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-tryout-GETapi-v1-commodities--commodity_id--trend"
-                    onclick="tryItOut('GETapi-v1-commodities--commodity_id--trend');">Try it out âš¡
+                    onclick="tryItOut('GETapi-v1-commodities--commodity_id--trend');">Try it out ⚡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-canceltryout-GETapi-v1-commodities--commodity_id--trend"
-                    onclick="cancelTryOut('GETapi-v1-commodities--commodity_id--trend');" hidden>Cancel ðŸ›‘
+                    onclick="cancelTryOut('GETapi-v1-commodities--commodity_id--trend');" hidden>Cancel 🛑
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-executetryout-GETapi-v1-commodities--commodity_id--trend"
-                    data-initial-text="Send Request ðŸ’¥"
-                    data-loading-text="â± Sending..."
-                    hidden>Send Request ðŸ’¥
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
             </button>
             </h3>
             <p>
@@ -1792,10 +1832,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="from"                data-endpoint="GETapi-v1-commodities--commodity_id--trend"
-               value="2026-10-30"
+               value="2026-12-24"
                data-component="query">
     <br>
-<p>Start date (inclusive). Defaults to 29 days before <code>to</code>. Must be a valid date in the format <code>Y-m-d</code>. Example: <code>2026-10-30</code></p>
+<p>Start date (inclusive). Defaults to 29 days before <code>to</code>. Must be a valid date in the format <code>Y-m-d</code>. Must be a date after or equal to <code>2000-01-01</code>. Example: <code>2026-12-24</code></p>
             </div>
                                     <div style="padding-left: 28px; clear: unset;">
                 <b style="line-height: 2;"><code>to</code></b>&nbsp;&nbsp;
@@ -1804,10 +1844,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="to"                data-endpoint="GETapi-v1-commodities--commodity_id--trend"
-               value="2026-11-05"
+               value="2026-12-30"
                data-component="query">
     <br>
-<p>End date (inclusive). Defaults to today. Must be a valid date in the format <code>Y-m-d</code>. Example: <code>2026-11-05</code></p>
+<p>End date (inclusive). Defaults to today. Must be a valid date in the format <code>Y-m-d</code>. Must be a date after or equal to <code>2000-01-01</code>. Example: <code>2026-12-30</code></p>
             </div>
                                     <div style="padding-left: 28px; clear: unset;">
                 <b style="line-height: 2;"><code>market_id</code></b>&nbsp;&nbsp;
@@ -1876,6 +1916,8 @@ fetch(url, {
             </summary>
             <pre><code class="language-http">cache-control: no-cache, private
 content-type: application/json
+x-ratelimit-limit: 60
+x-ratelimit-remaining: 59
 access-control-allow-origin: *
  </code></pre></details>         <pre>
 
@@ -1884,18 +1926,19 @@ access-control-allow-origin: *
         &quot;commodity_id&quot;: 1,
         &quot;market_id&quot;: 1,
         &quot;window&quot;: {
-            &quot;from&quot;: &quot;2026-10-30&quot;,
-            &quot;to&quot;: &quot;2026-11-05&quot;,
+            &quot;from&quot;: &quot;2026-12-24&quot;,
+            &quot;to&quot;: &quot;2026-12-30&quot;,
             &quot;days&quot;: 7
         },
-        &quot;average_price&quot;: 47.95,
-        &quot;report_count&quot;: 4,
+        &quot;average_price&quot;: 51.17,
+        &quot;median_price&quot;: 51.17,
+        &quot;report_count&quot;: 2,
         &quot;srp&quot;: {
             &quot;price&quot;: 43,
-            &quot;effective_date&quot;: &quot;2026-10-05&quot;
+            &quot;effective_date&quot;: &quot;2026-11-30&quot;
         },
-        &quot;difference&quot;: 4.95,
-        &quot;percent_difference&quot;: 11.51,
+        &quot;difference&quot;: 8.17,
+        &quot;percent_difference&quot;: 19,
         &quot;status&quot;: &quot;above_srp&quot;
     }
 }</code>
@@ -1928,19 +1971,19 @@ You can check the Dev Tools console for debugging information.</code></pre>
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-tryout-GETapi-v1-commodities--commodity_id--compare"
-                    onclick="tryItOut('GETapi-v1-commodities--commodity_id--compare');">Try it out âš¡
+                    onclick="tryItOut('GETapi-v1-commodities--commodity_id--compare');">Try it out ⚡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-canceltryout-GETapi-v1-commodities--commodity_id--compare"
-                    onclick="cancelTryOut('GETapi-v1-commodities--commodity_id--compare');" hidden>Cancel ðŸ›‘
+                    onclick="cancelTryOut('GETapi-v1-commodities--commodity_id--compare');" hidden>Cancel 🛑
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-executetryout-GETapi-v1-commodities--commodity_id--compare"
-                    data-initial-text="Send Request ðŸ’¥"
-                    data-loading-text="â± Sending..."
-                    hidden>Send Request ðŸ’¥
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
             </button>
             </h3>
             <p>
@@ -2092,19 +2135,19 @@ You can check the Dev Tools console for debugging information.</code></pre>
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-tryout-POSTapi-v1-commodities"
-                    onclick="tryItOut('POSTapi-v1-commodities');">Try it out âš¡
+                    onclick="tryItOut('POSTapi-v1-commodities');">Try it out ⚡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-canceltryout-POSTapi-v1-commodities"
-                    onclick="cancelTryOut('POSTapi-v1-commodities');" hidden>Cancel ðŸ›‘
+                    onclick="cancelTryOut('POSTapi-v1-commodities');" hidden>Cancel 🛑
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-executetryout-POSTapi-v1-commodities"
-                    data-initial-text="Send Request ðŸ’¥"
-                    data-loading-text="â± Sending..."
-                    hidden>Send Request ðŸ’¥
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
             </button>
             </h3>
             <p>
@@ -2267,19 +2310,19 @@ You can check the Dev Tools console for debugging information.</code></pre>
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-tryout-PUTapi-v1-commodities--commodity_id-"
-                    onclick="tryItOut('PUTapi-v1-commodities--commodity_id-');">Try it out âš¡
+                    onclick="tryItOut('PUTapi-v1-commodities--commodity_id-');">Try it out ⚡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-canceltryout-PUTapi-v1-commodities--commodity_id-"
-                    onclick="cancelTryOut('PUTapi-v1-commodities--commodity_id-');" hidden>Cancel ðŸ›‘
+                    onclick="cancelTryOut('PUTapi-v1-commodities--commodity_id-');" hidden>Cancel 🛑
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-executetryout-PUTapi-v1-commodities--commodity_id-"
-                    data-initial-text="Send Request ðŸ’¥"
-                    data-loading-text="â± Sending..."
-                    hidden>Send Request ðŸ’¥
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
             </button>
             </h3>
             <p>
@@ -2443,19 +2486,19 @@ You can check the Dev Tools console for debugging information.</code></pre>
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-tryout-DELETEapi-v1-commodities--commodity_id-"
-                    onclick="tryItOut('DELETEapi-v1-commodities--commodity_id-');">Try it out âš¡
+                    onclick="tryItOut('DELETEapi-v1-commodities--commodity_id-');">Try it out ⚡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-canceltryout-DELETEapi-v1-commodities--commodity_id-"
-                    onclick="cancelTryOut('DELETEapi-v1-commodities--commodity_id-');" hidden>Cancel ðŸ›‘
+                    onclick="cancelTryOut('DELETEapi-v1-commodities--commodity_id-');" hidden>Cancel 🛑
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-executetryout-DELETEapi-v1-commodities--commodity_id-"
-                    data-initial-text="Send Request ðŸ’¥"
-                    data-loading-text="â± Sending..."
-                    hidden>Send Request ðŸ’¥
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
             </button>
             </h3>
             <p>
@@ -2573,26 +2616,28 @@ fetch(url, {
             </summary>
             <pre><code class="language-http">cache-control: no-cache, private
 content-type: application/json
+x-ratelimit-limit: 60
+x-ratelimit-remaining: 59
 access-control-allow-origin: *
  </code></pre></details>         <pre>
 
 <code class="language-json" style="max-height: 300px;">{
     &quot;data&quot;: [
         {
-            &quot;id&quot;: 1,
+            &quot;id&quot;: 2,
             &quot;name&quot;: &quot;Commonwealth Market&quot;,
             &quot;city&quot;: &quot;Quezon City&quot;,
             &quot;region&quot;: &quot;NCR&quot;,
-            &quot;created_at&quot;: &quot;2026-11-04T18:17:18Z&quot;,
-            &quot;updated_at&quot;: &quot;2026-11-04T18:17:18Z&quot;
+            &quot;created_at&quot;: &quot;2026-12-30T06:33:01Z&quot;,
+            &quot;updated_at&quot;: &quot;2026-12-30T06:33:01Z&quot;
         },
         {
-            &quot;id&quot;: 2,
+            &quot;id&quot;: 3,
             &quot;name&quot;: &quot;Mega Q-Mart&quot;,
             &quot;city&quot;: &quot;Quezon City&quot;,
             &quot;region&quot;: &quot;NCR&quot;,
-            &quot;created_at&quot;: &quot;2026-11-04T18:17:18Z&quot;,
-            &quot;updated_at&quot;: &quot;2026-11-04T18:17:18Z&quot;
+            &quot;created_at&quot;: &quot;2026-12-30T06:33:01Z&quot;,
+            &quot;updated_at&quot;: &quot;2026-12-30T06:33:01Z&quot;
         }
     ],
     &quot;meta&quot;: {
@@ -2630,19 +2675,19 @@ You can check the Dev Tools console for debugging information.</code></pre>
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-tryout-GETapi-v1-markets"
-                    onclick="tryItOut('GETapi-v1-markets');">Try it out âš¡
+                    onclick="tryItOut('GETapi-v1-markets');">Try it out ⚡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-canceltryout-GETapi-v1-markets"
-                    onclick="cancelTryOut('GETapi-v1-markets');" hidden>Cancel ðŸ›‘
+                    onclick="cancelTryOut('GETapi-v1-markets');" hidden>Cancel 🛑
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-executetryout-GETapi-v1-markets"
-                    data-initial-text="Send Request ðŸ’¥"
-                    data-loading-text="â± Sending..."
-                    hidden>Send Request ðŸ’¥
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
             </button>
             </h3>
             <p>
@@ -2771,17 +2816,19 @@ fetch(url, {
             </summary>
             <pre><code class="language-http">cache-control: no-cache, private
 content-type: application/json
+x-ratelimit-limit: 60
+x-ratelimit-remaining: 59
 access-control-allow-origin: *
  </code></pre></details>         <pre>
 
 <code class="language-json" style="max-height: 300px;">{
     &quot;data&quot;: {
         &quot;id&quot;: 1,
-        &quot;name&quot;: &quot;Commonwealth Market&quot;,
-        &quot;city&quot;: &quot;Quezon City&quot;,
+        &quot;name&quot;: &quot;Selected NCR wet markets&quot;,
+        &quot;city&quot;: &quot;Metro Manila&quot;,
         &quot;region&quot;: &quot;NCR&quot;,
-        &quot;created_at&quot;: &quot;2026-11-04T18:17:18Z&quot;,
-        &quot;updated_at&quot;: &quot;2026-11-04T18:17:18Z&quot;
+        &quot;created_at&quot;: &quot;2026-12-30T06:33:01Z&quot;,
+        &quot;updated_at&quot;: &quot;2026-12-30T06:33:01Z&quot;
     }
 }</code>
  </pre>
@@ -2813,19 +2860,19 @@ You can check the Dev Tools console for debugging information.</code></pre>
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-tryout-GETapi-v1-markets--market_id-"
-                    onclick="tryItOut('GETapi-v1-markets--market_id-');">Try it out âš¡
+                    onclick="tryItOut('GETapi-v1-markets--market_id-');">Try it out ⚡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-canceltryout-GETapi-v1-markets--market_id-"
-                    onclick="cancelTryOut('GETapi-v1-markets--market_id-');" hidden>Cancel ðŸ›‘
+                    onclick="cancelTryOut('GETapi-v1-markets--market_id-');" hidden>Cancel 🛑
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-executetryout-GETapi-v1-markets--market_id-"
-                    data-initial-text="Send Request ðŸ’¥"
-                    data-loading-text="â± Sending..."
-                    hidden>Send Request ðŸ’¥
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
             </button>
             </h3>
             <p>
@@ -2952,19 +2999,19 @@ You can check the Dev Tools console for debugging information.</code></pre>
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-tryout-POSTapi-v1-markets"
-                    onclick="tryItOut('POSTapi-v1-markets');">Try it out âš¡
+                    onclick="tryItOut('POSTapi-v1-markets');">Try it out ⚡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-canceltryout-POSTapi-v1-markets"
-                    onclick="cancelTryOut('POSTapi-v1-markets');" hidden>Cancel ðŸ›‘
+                    onclick="cancelTryOut('POSTapi-v1-markets');" hidden>Cancel 🛑
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-executetryout-POSTapi-v1-markets"
-                    data-initial-text="Send Request ðŸ’¥"
-                    data-loading-text="â± Sending..."
-                    hidden>Send Request ðŸ’¥
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
             </button>
             </h3>
             <p>
@@ -3127,19 +3174,19 @@ You can check the Dev Tools console for debugging information.</code></pre>
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-tryout-PUTapi-v1-markets--market_id-"
-                    onclick="tryItOut('PUTapi-v1-markets--market_id-');">Try it out âš¡
+                    onclick="tryItOut('PUTapi-v1-markets--market_id-');">Try it out ⚡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-canceltryout-PUTapi-v1-markets--market_id-"
-                    onclick="cancelTryOut('PUTapi-v1-markets--market_id-');" hidden>Cancel ðŸ›‘
+                    onclick="cancelTryOut('PUTapi-v1-markets--market_id-');" hidden>Cancel 🛑
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-executetryout-PUTapi-v1-markets--market_id-"
-                    data-initial-text="Send Request ðŸ’¥"
-                    data-loading-text="â± Sending..."
-                    hidden>Send Request ðŸ’¥
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
             </button>
             </h3>
             <p>
@@ -3303,19 +3350,19 @@ You can check the Dev Tools console for debugging information.</code></pre>
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-tryout-DELETEapi-v1-markets--market_id-"
-                    onclick="tryItOut('DELETEapi-v1-markets--market_id-');">Try it out âš¡
+                    onclick="tryItOut('DELETEapi-v1-markets--market_id-');">Try it out ⚡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-canceltryout-DELETEapi-v1-markets--market_id-"
-                    onclick="cancelTryOut('DELETEapi-v1-markets--market_id-');" hidden>Cancel ðŸ›‘
+                    onclick="cancelTryOut('DELETEapi-v1-markets--market_id-');" hidden>Cancel 🛑
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-executetryout-DELETEapi-v1-markets--market_id-"
-                    data-initial-text="Send Request ðŸ’¥"
-                    data-loading-text="â± Sending..."
-                    hidden>Send Request ðŸ’¥
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
             </button>
             </h3>
             <p>
@@ -3424,7 +3471,7 @@ fetch(url, {
 
 <span id="example-responses-GETapi-v1-srps">
             <blockquote>
-            <p>Example response (200):</p>
+            <p>Example response (422):</p>
         </blockquote>
                 <details class="annotation">
             <summary style="cursor: pointer;">
@@ -3432,30 +3479,20 @@ fetch(url, {
             </summary>
             <pre><code class="language-http">cache-control: no-cache, private
 content-type: application/json
+x-ratelimit-limit: 60
+x-ratelimit-remaining: 59
 access-control-allow-origin: *
  </code></pre></details>         <pre>
 
 <code class="language-json" style="max-height: 300px;">{
-    &quot;data&quot;: [
-        {
-            &quot;id&quot;: 2,
-            &quot;commodity_id&quot;: 1,
-            &quot;price&quot;: 43,
-            &quot;effective_date&quot;: &quot;2026-10-05&quot;,
-            &quot;created_at&quot;: &quot;2026-11-04T18:17:18Z&quot;
-        },
-        {
-            &quot;id&quot;: 1,
-            &quot;commodity_id&quot;: 1,
-            &quot;price&quot;: 45,
-            &quot;effective_date&quot;: &quot;2026-08-06&quot;,
-            &quot;created_at&quot;: &quot;2026-11-04T18:17:18Z&quot;
+    &quot;error&quot;: {
+        &quot;code&quot;: &quot;validation_failed&quot;,
+        &quot;message&quot;: &quot;The given data was invalid.&quot;,
+        &quot;details&quot;: {
+            &quot;commodity_id&quot;: [
+                &quot;The commodity id field must be a string.&quot;
+            ]
         }
-    ],
-    &quot;meta&quot;: {
-        &quot;page&quot;: 1,
-        &quot;per_page&quot;: 20,
-        &quot;total&quot;: 2
     }
 }</code>
  </pre>
@@ -3487,19 +3524,19 @@ You can check the Dev Tools console for debugging information.</code></pre>
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-tryout-GETapi-v1-srps"
-                    onclick="tryItOut('GETapi-v1-srps');">Try it out âš¡
+                    onclick="tryItOut('GETapi-v1-srps');">Try it out ⚡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-canceltryout-GETapi-v1-srps"
-                    onclick="cancelTryOut('GETapi-v1-srps');" hidden>Cancel ðŸ›‘
+                    onclick="cancelTryOut('GETapi-v1-srps');" hidden>Cancel 🛑
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-executetryout-GETapi-v1-srps"
-                    data-initial-text="Send Request ðŸ’¥"
-                    data-loading-text="â± Sending..."
-                    hidden>Send Request ðŸ’¥
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
             </button>
             </h3>
             <p>
@@ -3591,7 +3628,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --data "{
     \"commodity_id\": 16,
     \"price\": 22,
-    \"effective_date\": \"2026-11-05\"
+    \"effective_date\": \"2026-01-24\"
 }"
 </code></pre></div>
 
@@ -3610,7 +3647,7 @@ const headers = {
 let body = {
     "commodity_id": 16,
     "price": 22,
-    "effective_date": "2026-11-05"
+    "effective_date": "2026-01-24"
 };
 
 fetch(url, {
@@ -3650,19 +3687,19 @@ You can check the Dev Tools console for debugging information.</code></pre>
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-tryout-POSTapi-v1-srps"
-                    onclick="tryItOut('POSTapi-v1-srps');">Try it out âš¡
+                    onclick="tryItOut('POSTapi-v1-srps');">Try it out ⚡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-canceltryout-POSTapi-v1-srps"
-                    onclick="cancelTryOut('POSTapi-v1-srps');" hidden>Cancel ðŸ›‘
+                    onclick="cancelTryOut('POSTapi-v1-srps');" hidden>Cancel 🛑
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-executetryout-POSTapi-v1-srps"
-                    data-initial-text="Send Request ðŸ’¥"
-                    data-loading-text="â± Sending..."
-                    hidden>Send Request ðŸ’¥
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
             </button>
             </h3>
             <p>
@@ -3738,10 +3775,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="effective_date"                data-endpoint="POSTapi-v1-srps"
-               value="2026-11-05"
+               value="2026-01-24"
                data-component="body">
     <br>
-<p>Must be a valid date in the format <code>Y-m-d</code>. Example: <code>2026-11-05</code></p>
+<p>Must be a valid date in the format <code>Y-m-d</code>. Must be a date after or equal to <code>2000-01-01</code>. Example: <code>2026-01-24</code></p>
         </div>
         </form>
 
@@ -3766,7 +3803,7 @@ and every bad row is listed in <code>error.details.file</code>. See <code>docs/s
     --header "Content-Type: multipart/form-data" \
     --header "Accept: application/json" \
     --form "effective_date=2026-11-01"\
-    --form "file=@/tmp/phpJccM4m" </code></pre></div>
+    --form "file=@/tmp/phpIVtRQh" </code></pre></div>
 
 
 <div class="javascript-example">
@@ -3821,19 +3858,19 @@ You can check the Dev Tools console for debugging information.</code></pre>
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-tryout-POSTapi-v1-srps-import"
-                    onclick="tryItOut('POSTapi-v1-srps-import');">Try it out âš¡
+                    onclick="tryItOut('POSTapi-v1-srps-import');">Try it out ⚡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-canceltryout-POSTapi-v1-srps-import"
-                    onclick="cancelTryOut('POSTapi-v1-srps-import');" hidden>Cancel ðŸ›‘
+                    onclick="cancelTryOut('POSTapi-v1-srps-import');" hidden>Cancel 🛑
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-executetryout-POSTapi-v1-srps-import"
-                    data-initial-text="Send Request ðŸ’¥"
-                    data-loading-text="â± Sending..."
-                    hidden>Send Request ðŸ’¥
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
             </button>
             </h3>
             <p>
@@ -3888,7 +3925,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
                value=""
                data-component="body">
     <br>
-<p>CSV with a header row: <code>commodity</code>, <code>price</code>, and optionally <code>unit</code> and <code>effective_date</code>. Max 1 MB. Must be a file. Must not be greater than 1024 kilobytes. Example: <code>/tmp/phpJccM4m</code></p>
+<p>CSV with a header row: <code>commodity</code>, <code>price</code>, and optionally <code>unit</code> and <code>effective_date</code>. Max 1 MB. Must be a file. Must not be greater than 1024 kilobytes. Example: <code>/tmp/phpIVtRQh</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>effective_date</code></b>&nbsp;&nbsp;
@@ -3900,7 +3937,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
                value="2026-11-01"
                data-component="body">
     <br>
-<p>Used for rows without an <code>effective_date</code>. Must be a valid date in the format <code>Y-m-d</code>. Example: <code>2026-11-01</code></p>
+<p>Used for rows without an <code>effective_date</code>. Must be a valid date in the format <code>Y-m-d</code>. Must be a date after or equal to <code>2000-01-01</code>. Example: <code>2026-11-01</code></p>
         </div>
         </form>
 
@@ -3972,19 +4009,19 @@ You can check the Dev Tools console for debugging information.</code></pre>
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-tryout-DELETEapi-v1-srps--srp_id-"
-                    onclick="tryItOut('DELETEapi-v1-srps--srp_id-');">Try it out âš¡
+                    onclick="tryItOut('DELETEapi-v1-srps--srp_id-');">Try it out ⚡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-canceltryout-DELETEapi-v1-srps--srp_id-"
-                    onclick="cancelTryOut('DELETEapi-v1-srps--srp_id-');" hidden>Cancel ðŸ›‘
+                    onclick="cancelTryOut('DELETEapi-v1-srps--srp_id-');" hidden>Cancel 🛑
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-executetryout-DELETEapi-v1-srps--srp_id-"
-                    data-initial-text="Send Request ðŸ’¥"
-                    data-loading-text="â± Sending..."
-                    hidden>Send Request ðŸ’¥
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
             </button>
             </h3>
             <p>
@@ -4060,7 +4097,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "https://bantay-presyo-api.onrender.com/api/v1/price-reports?commodity_id=1&amp;market_id=1&amp;from=2026-10-30&amp;to=2026-11-05&amp;page=1&amp;per_page=20&amp;flagged=1&amp;include_hidden=" \
+    --get "https://bantay-presyo-api.onrender.com/api/v1/price-reports?commodity_id=1&amp;market_id=1&amp;from=2026-12-24&amp;to=2026-12-30&amp;page=1&amp;per_page=20&amp;flagged=1&amp;include_hidden=" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
@@ -4073,8 +4110,8 @@ You can check the Dev Tools console for debugging information.</code></pre>
 const params = {
     "commodity_id": "1",
     "market_id": "1",
-    "from": "2026-10-30",
-    "to": "2026-11-05",
+    "from": "2026-12-24",
+    "to": "2026-12-30",
     "page": "1",
     "per_page": "20",
     "flagged": "1",
@@ -4106,15 +4143,44 @@ fetch(url, {
             </summary>
             <pre><code class="language-http">cache-control: no-cache, private
 content-type: application/json
+x-ratelimit-limit: 60
+x-ratelimit-remaining: 59
 access-control-allow-origin: *
  </code></pre></details>         <pre>
 
 <code class="language-json" style="max-height: 300px;">{
-    &quot;data&quot;: [],
+    &quot;data&quot;: [
+        {
+            &quot;id&quot;: 82,
+            &quot;price&quot;: 56.76,
+            &quot;srp_price&quot;: 43,
+            &quot;flagged&quot;: true,
+            &quot;reported_at&quot;: &quot;2026-12-28T11:55:00Z&quot;,
+            &quot;commodity&quot;: {
+                &quot;id&quot;: 1,
+                &quot;name&quot;: &quot;Well-milled rice&quot;,
+                &quot;category&quot;: &quot;Rice&quot;,
+                &quot;unit&quot;: &quot;kg&quot;,
+                &quot;created_at&quot;: &quot;2026-12-30T06:33:01Z&quot;,
+                &quot;updated_at&quot;: &quot;2026-12-30T06:33:01Z&quot;
+            },
+            &quot;market&quot;: {
+                &quot;id&quot;: 1,
+                &quot;name&quot;: &quot;Selected NCR wet markets&quot;,
+                &quot;city&quot;: &quot;Metro Manila&quot;,
+                &quot;region&quot;: &quot;NCR&quot;,
+                &quot;created_at&quot;: &quot;2026-12-30T06:33:01Z&quot;,
+                &quot;updated_at&quot;: &quot;2026-12-30T06:33:01Z&quot;
+            },
+            &quot;user_id&quot;: 2,
+            &quot;hidden_at&quot;: null,
+            &quot;created_at&quot;: &quot;2026-12-28T11:55:00Z&quot;
+        }
+    ],
     &quot;meta&quot;: {
         &quot;page&quot;: 1,
         &quot;per_page&quot;: 20,
-        &quot;total&quot;: 0
+        &quot;total&quot;: 1
     }
 }</code>
  </pre>
@@ -4146,19 +4212,19 @@ You can check the Dev Tools console for debugging information.</code></pre>
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-tryout-GETapi-v1-price-reports"
-                    onclick="tryItOut('GETapi-v1-price-reports');">Try it out âš¡
+                    onclick="tryItOut('GETapi-v1-price-reports');">Try it out ⚡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-canceltryout-GETapi-v1-price-reports"
-                    onclick="cancelTryOut('GETapi-v1-price-reports');" hidden>Cancel ðŸ›‘
+                    onclick="cancelTryOut('GETapi-v1-price-reports');" hidden>Cancel 🛑
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-executetryout-GETapi-v1-price-reports"
-                    data-initial-text="Send Request ðŸ’¥"
-                    data-loading-text="â± Sending..."
-                    hidden>Send Request ðŸ’¥
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
             </button>
             </h3>
             <p>
@@ -4222,10 +4288,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="from"                data-endpoint="GETapi-v1-price-reports"
-               value="2026-10-30"
+               value="2026-12-24"
                data-component="query">
     <br>
-<p>Earliest report date (inclusive). Must be a valid date in the format <code>Y-m-d</code>. Example: <code>2026-10-30</code></p>
+<p>Earliest report date (inclusive). Must be a valid date in the format <code>Y-m-d</code>. Must be a date after or equal to <code>2000-01-01</code>. Example: <code>2026-12-24</code></p>
             </div>
                                     <div style="padding-left: 28px; clear: unset;">
                 <b style="line-height: 2;"><code>to</code></b>&nbsp;&nbsp;
@@ -4234,10 +4300,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="to"                data-endpoint="GETapi-v1-price-reports"
-               value="2026-11-05"
+               value="2026-12-30"
                data-component="query">
     <br>
-<p>Latest report date (inclusive). Must be a valid date in the format <code>Y-m-d</code>. Example: <code>2026-11-05</code></p>
+<p>Latest report date (inclusive). Must be a valid date in the format <code>Y-m-d</code>. Must be a date after or equal to <code>2000-01-01</code>. Example: <code>2026-12-30</code></p>
             </div>
                                     <div style="padding-left: 28px; clear: unset;">
                 <b style="line-height: 2;"><code>page</code></b>&nbsp;&nbsp;
@@ -4249,7 +4315,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
                value="1"
                data-component="query">
     <br>
-<p>Must be at least 1. Example: <code>1</code></p>
+<p>Must be between 1 and 1000000. Example: <code>1</code></p>
             </div>
                                     <div style="padding-left: 28px; clear: unset;">
                 <b style="line-height: 2;"><code>per_page</code></b>&nbsp;&nbsp;
@@ -4309,6 +4375,173 @@ You can check the Dev Tools console for debugging information.</code></pre>
             </div>
                 </form>
 
+                    <h2 id="price-reports-GETapi-v1-price-reports--priceReport_id-">Get a single price report</h2>
+
+<p>
+</p>
+
+<p>Returns details for one price report. Hidden reports return 404 unless requested by an admin.</p>
+
+<span id="example-requests-GETapi-v1-price-reports--priceReport_id-">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request GET \
+    --get "https://bantay-presyo-api.onrender.com/api/v1/price-reports/1" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json"</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "https://bantay-presyo-api.onrender.com/api/v1/price-reports/1"
+);
+
+const headers = {
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+
+fetch(url, {
+    method: "GET",
+    headers,
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-GETapi-v1-price-reports--priceReport_id-">
+            <blockquote>
+            <p>Example response (200):</p>
+        </blockquote>
+                <details class="annotation">
+            <summary style="cursor: pointer;">
+                <small onclick="textContent = parentElement.parentElement.open ? 'Show headers' : 'Hide headers'">Show headers</small>
+            </summary>
+            <pre><code class="language-http">cache-control: no-cache, private
+content-type: application/json
+x-ratelimit-limit: 60
+x-ratelimit-remaining: 59
+access-control-allow-origin: *
+ </code></pre></details>         <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;data&quot;: {
+        &quot;id&quot;: 1,
+        &quot;price&quot;: 49.02,
+        &quot;srp_price&quot;: 43,
+        &quot;flagged&quot;: false,
+        &quot;reported_at&quot;: &quot;2026-12-01T13:17:00Z&quot;,
+        &quot;commodity&quot;: {
+            &quot;id&quot;: 1,
+            &quot;name&quot;: &quot;Well-milled rice&quot;,
+            &quot;category&quot;: &quot;Rice&quot;,
+            &quot;unit&quot;: &quot;kg&quot;,
+            &quot;created_at&quot;: &quot;2026-12-30T06:33:01Z&quot;,
+            &quot;updated_at&quot;: &quot;2026-12-30T06:33:01Z&quot;
+        },
+        &quot;market&quot;: {
+            &quot;id&quot;: 1,
+            &quot;name&quot;: &quot;Selected NCR wet markets&quot;,
+            &quot;city&quot;: &quot;Metro Manila&quot;,
+            &quot;region&quot;: &quot;NCR&quot;,
+            &quot;created_at&quot;: &quot;2026-12-30T06:33:01Z&quot;,
+            &quot;updated_at&quot;: &quot;2026-12-30T06:33:01Z&quot;
+        },
+        &quot;user_id&quot;: 2,
+        &quot;hidden_at&quot;: null,
+        &quot;created_at&quot;: &quot;2026-12-01T13:17:00Z&quot;
+    }
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-GETapi-v1-price-reports--priceReport_id-" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-GETapi-v1-price-reports--priceReport_id-"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-GETapi-v1-price-reports--priceReport_id-"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-GETapi-v1-price-reports--priceReport_id-" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-GETapi-v1-price-reports--priceReport_id-">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-GETapi-v1-price-reports--priceReport_id-" data-method="GET"
+      data-path="api/v1/price-reports/{priceReport_id}"
+      data-authed="0"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('GETapi-v1-price-reports--priceReport_id-', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-GETapi-v1-price-reports--priceReport_id-"
+                    onclick="tryItOut('GETapi-v1-price-reports--priceReport_id-');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-GETapi-v1-price-reports--priceReport_id-"
+                    onclick="cancelTryOut('GETapi-v1-price-reports--priceReport_id-');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-GETapi-v1-price-reports--priceReport_id-"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-green">GET</small>
+            <b><code>api/v1/price-reports/{priceReport_id}</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="GETapi-v1-price-reports--priceReport_id-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="GETapi-v1-price-reports--priceReport_id-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        <h4 class="fancy-heading-panel"><b>URL Parameters</b></h4>
+                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>priceReport_id</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="priceReport_id"                data-endpoint="GETapi-v1-price-reports--priceReport_id-"
+               value="1"
+               data-component="url">
+    <br>
+<p>The ID of the priceReport. Example: <code>1</code></p>
+            </div>
+                    </form>
+
                     <h2 id="price-reports-POSTapi-v1-price-reports">Submit a price report</h2>
 
 <p>
@@ -4333,7 +4566,7 @@ Limited to 10 reports a minute and 200 a day per user.</p>
     \"commodity_id\": 1,
     \"market_id\": 1,
     \"price\": 52.5,
-    \"reported_at\": \"2026-11-05T04:27:26Z\"
+    \"reported_at\": \"2026-12-30T05:33:01Z\"
 }"
 </code></pre></div>
 
@@ -4353,7 +4586,7 @@ let body = {
     "commodity_id": 1,
     "market_id": 1,
     "price": 52.5,
-    "reported_at": "2026-11-05T04:27:26Z"
+    "reported_at": "2026-12-30T05:33:01Z"
 };
 
 fetch(url, {
@@ -4393,19 +4626,19 @@ You can check the Dev Tools console for debugging information.</code></pre>
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-tryout-POSTapi-v1-price-reports"
-                    onclick="tryItOut('POSTapi-v1-price-reports');">Try it out âš¡
+                    onclick="tryItOut('POSTapi-v1-price-reports');">Try it out ⚡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-canceltryout-POSTapi-v1-price-reports"
-                    onclick="cancelTryOut('POSTapi-v1-price-reports');" hidden>Cancel ðŸ›‘
+                    onclick="cancelTryOut('POSTapi-v1-price-reports');" hidden>Cancel 🛑
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-executetryout-POSTapi-v1-price-reports"
-                    data-initial-text="Send Request ðŸ’¥"
-                    data-loading-text="â± Sending..."
-                    hidden>Send Request ðŸ’¥
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
             </button>
             </h3>
             <p>
@@ -4493,10 +4726,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="reported_at"                data-endpoint="POSTapi-v1-price-reports"
-               value="2026-11-05T04:27:26Z"
+               value="2026-12-30T05:33:01Z"
                data-component="body">
     <br>
-<p>When the price was seen. Defaults to now. Must be a valid date. Must be a date before or equal to <code>now</code>. Example: <code>2026-11-05T04:27:26Z</code></p>
+<p>When the price was seen. Defaults to now. Must be a valid date. Must be a date after or equal to <code>2000-01-01</code>. Must be a date before or equal to <code>now</code>. Example: <code>2026-12-30T05:33:01Z</code></p>
         </div>
         </form>
 
@@ -4576,19 +4809,19 @@ You can check the Dev Tools console for debugging information.</code></pre>
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-tryout-POSTapi-v1-price-reports--priceReport_id--hide"
-                    onclick="tryItOut('POSTapi-v1-price-reports--priceReport_id--hide');">Try it out âš¡
+                    onclick="tryItOut('POSTapi-v1-price-reports--priceReport_id--hide');">Try it out ⚡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-canceltryout-POSTapi-v1-price-reports--priceReport_id--hide"
-                    onclick="cancelTryOut('POSTapi-v1-price-reports--priceReport_id--hide');" hidden>Cancel ðŸ›‘
+                    onclick="cancelTryOut('POSTapi-v1-price-reports--priceReport_id--hide');" hidden>Cancel 🛑
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-executetryout-POSTapi-v1-price-reports--priceReport_id--hide"
-                    data-initial-text="Send Request ðŸ’¥"
-                    data-loading-text="â± Sending..."
-                    hidden>Send Request ðŸ’¥
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
             </button>
             </h3>
             <p>
@@ -4728,19 +4961,19 @@ You can check the Dev Tools console for debugging information.</code></pre>
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-tryout-DELETEapi-v1-price-reports--priceReport_id--hide"
-                    onclick="tryItOut('DELETEapi-v1-price-reports--priceReport_id--hide');">Try it out âš¡
+                    onclick="tryItOut('DELETEapi-v1-price-reports--priceReport_id--hide');">Try it out ⚡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-canceltryout-DELETEapi-v1-price-reports--priceReport_id--hide"
-                    onclick="cancelTryOut('DELETEapi-v1-price-reports--priceReport_id--hide');" hidden>Cancel ðŸ›‘
+                    onclick="cancelTryOut('DELETEapi-v1-price-reports--priceReport_id--hide');" hidden>Cancel 🛑
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
                     id="btn-executetryout-DELETEapi-v1-price-reports--priceReport_id--hide"
-                    data-initial-text="Send Request ðŸ’¥"
-                    data-loading-text="â± Sending..."
-                    hidden>Send Request ðŸ’¥
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
             </button>
             </h3>
             <p>
@@ -4798,6 +5031,135 @@ You can check the Dev Tools console for debugging information.</code></pre>
 <p>The ID of the priceReport. Example: <code>1</code></p>
             </div>
                     </form>
+
+                <h1 id="stats">Stats</h1>
+
+    <p>Public summary counts for tracked commodities, markets, and reports.</p>
+
+                                <h2 id="stats-GETapi-v1-stats">Get summary statistics</h2>
+
+<p>
+</p>
+
+<p>Returns total counts of tracked commodities, public markets, visible price reports, and flagged reports.</p>
+
+<span id="example-requests-GETapi-v1-stats">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request GET \
+    --get "https://bantay-presyo-api.onrender.com/api/v1/stats" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json"</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "https://bantay-presyo-api.onrender.com/api/v1/stats"
+);
+
+const headers = {
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+
+fetch(url, {
+    method: "GET",
+    headers,
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-GETapi-v1-stats">
+            <blockquote>
+            <p>Example response (200):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;data&quot;: {
+        &quot;commodities_count&quot;: 9,
+        &quot;markets_count&quot;: 5,
+        &quot;reports_count&quot;: 18,
+        &quot;flagged_count&quot;: 0
+    }
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-GETapi-v1-stats" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-GETapi-v1-stats"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-GETapi-v1-stats"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-GETapi-v1-stats" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-GETapi-v1-stats">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-GETapi-v1-stats" data-method="GET"
+      data-path="api/v1/stats"
+      data-authed="0"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('GETapi-v1-stats', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-GETapi-v1-stats"
+                    onclick="tryItOut('GETapi-v1-stats');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-GETapi-v1-stats"
+                    onclick="cancelTryOut('GETapi-v1-stats');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-GETapi-v1-stats"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-green">GET</small>
+            <b><code>api/v1/stats</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="GETapi-v1-stats"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="GETapi-v1-stats"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        </form>
 
             
 

@@ -1,4 +1,4 @@
-﻿openapi: 3.0.3
+openapi: 3.0.3
 info:
   title: 'Bantay Presyo API'
   description: 'Market prices of basic goods in the Philippines, compared against DTI suggested retail prices (SRP).'
@@ -22,6 +22,9 @@ tags:
   -
     name: 'Price reports'
     description: 'Prices seen at a market on a given day, submitted by registered users.'
+  -
+    name: Stats
+    description: 'Public summary counts for tracked commodities, markets, and reports.'
 components:
   securitySchemes:
     default:
@@ -50,24 +53,29 @@ paths:
               properties:
                 name:
                   type: string
-                  description: 'Must not be greater than 255 characters.'
-                  example: b
+                  description: 'Display name. Must not be greater than 255 characters.'
+                  example: 'Maria Santos'
                 email:
                   type: string
                   description: 'Must be a valid email address. Must not be greater than 255 characters.'
-                  example: zbailey@example.net
+                  example: maria@example.com
                 password:
                   type: string
-                  description: ''
-                  example: '|]|{+-'
+                  description: 'At least 8 characters and at most 72 bytes.'
+                  example: correct-horse
+                password_confirmation:
+                  type: string
+                  description: 'The same password again.'
+                  example: correct-horse
                 device_name:
                   type: string
-                  description: 'Must not be greater than 100 characters.'
-                  example: v
+                  description: 'Label for the token. Defaults to `api`. Must not be greater than 100 characters.'
+                  example: laptop
               required:
                 - name
                 - email
                 - password
+                - password_confirmation
       security: []
   /api/v1/auth/login:
     post:
@@ -142,20 +150,25 @@ paths:
               properties:
                 token:
                   type: string
-                  description: ''
-                  example: architecto
+                  description: 'Token from the reset link.'
+                  example: abc123
                 email:
                   type: string
                   description: 'Must be a valid email address.'
-                  example: zbailey@example.net
+                  example: maria@example.com
                 password:
                   type: string
-                  description: ''
-                  example: '|]|{+-'
+                  description: 'At least 8 characters and at most 72 bytes.'
+                  example: correct-horse
+                password_confirmation:
+                  type: string
+                  description: 'The same password again.'
+                  example: correct-horse
               required:
                 - token
                 - email
                 - password
+                - password_confirmation
       security: []
   '/api/v1/auth/email/verify/{id}/{hash}':
     get:
@@ -355,8 +368,8 @@ paths:
                     name: 'Well-milled rice'
                     category: Rice
                     unit: kg
-                    created_at: '2026-11-04T18:17:18Z'
-                    updated_at: '2026-11-04T18:17:18Z'
+                    created_at: '2026-12-30T06:33:01Z'
+                    updated_at: '2026-12-30T06:33:01Z'
                 properties:
                   data:
                     type: object
@@ -375,10 +388,10 @@ paths:
                         example: kg
                       created_at:
                         type: string
-                        example: '2026-11-04T18:17:18Z'
+                        example: '2026-12-30T06:33:01Z'
                       updated_at:
                         type: string
-                        example: '2026-11-04T18:17:18Z'
+                        example: '2026-12-30T06:33:01Z'
       tags:
         - Commodities
       security: []
@@ -435,23 +448,23 @@ paths:
         -
           in: query
           name: from
-          description: 'Start date (inclusive). Defaults to 29 days before `to`. Must be a valid date in the format <code>Y-m-d</code>.'
-          example: '2026-10-30'
+          description: 'Start date (inclusive). Defaults to 29 days before `to`. Must be a valid date in the format <code>Y-m-d</code>. Must be a date after or equal to <code>2000-01-01</code>.'
+          example: '2026-12-24'
           required: false
           schema:
             type: string
-            description: 'Start date (inclusive). Defaults to 29 days before `to`. Must be a valid date in the format <code>Y-m-d</code>.'
-            example: '2026-10-30'
+            description: 'Start date (inclusive). Defaults to 29 days before `to`. Must be a valid date in the format <code>Y-m-d</code>. Must be a date after or equal to <code>2000-01-01</code>.'
+            example: '2026-12-24'
         -
           in: query
           name: to
-          description: 'End date (inclusive). Defaults to today. Must be a valid date in the format <code>Y-m-d</code>.'
-          example: '2026-11-05'
+          description: 'End date (inclusive). Defaults to today. Must be a valid date in the format <code>Y-m-d</code>. Must be a date after or equal to <code>2000-01-01</code>.'
+          example: '2026-12-30'
           required: false
           schema:
             type: string
-            description: 'End date (inclusive). Defaults to today. Must be a valid date in the format <code>Y-m-d</code>.'
-            example: '2026-11-05'
+            description: 'End date (inclusive). Defaults to today. Must be a valid date in the format <code>Y-m-d</code>. Must be a date after or equal to <code>2000-01-01</code>.'
+            example: '2026-12-30'
         -
           in: query
           name: market_id
@@ -473,32 +486,26 @@ paths:
                   data:
                     commodity_id: 1
                     market_id: 1
-                    from: '2026-10-30'
-                    to: '2026-11-05'
+                    from: '2026-12-24'
+                    to: '2026-12-30'
                     days:
                       -
-                        date: '2026-10-30'
-                        average: 46.01
-                        min: 46.01
-                        max: 46.01
+                        date: '2026-12-26'
+                        average: 45.58
+                        min: 45.58
+                        max: 45.58
                         report_count: 1
                       -
-                        date: '2026-11-02'
-                        average: 45.15
-                        min: 45.15
-                        max: 45.15
+                        date: '2026-12-28'
+                        average: 56.76
+                        min: 56.76
+                        max: 56.76
                         report_count: 1
                       -
-                        date: '2026-11-03'
-                        average: 43.43
-                        min: 43.43
-                        max: 43.43
-                        report_count: 1
-                      -
-                        date: '2026-11-04'
-                        average: 57.19
-                        min: 57.19
-                        max: 57.19
+                        date: '2026-12-30'
+                        average: 39.56
+                        min: 39.56
+                        max: 39.56
                         report_count: 1
                 properties:
                   data:
@@ -512,52 +519,46 @@ paths:
                         example: 1
                       from:
                         type: string
-                        example: '2026-10-30'
+                        example: '2026-12-24'
                       to:
                         type: string
-                        example: '2026-11-05'
+                        example: '2026-12-30'
                       days:
                         type: array
                         example:
                           -
-                            date: '2026-10-30'
-                            average: 46.01
-                            min: 46.01
-                            max: 46.01
+                            date: '2026-12-26'
+                            average: 45.58
+                            min: 45.58
+                            max: 45.58
                             report_count: 1
                           -
-                            date: '2026-11-02'
-                            average: 45.15
-                            min: 45.15
-                            max: 45.15
+                            date: '2026-12-28'
+                            average: 56.76
+                            min: 56.76
+                            max: 56.76
                             report_count: 1
                           -
-                            date: '2026-11-03'
-                            average: 43.43
-                            min: 43.43
-                            max: 43.43
-                            report_count: 1
-                          -
-                            date: '2026-11-04'
-                            average: 57.19
-                            min: 57.19
-                            max: 57.19
+                            date: '2026-12-30'
+                            average: 39.56
+                            min: 39.56
+                            max: 39.56
                             report_count: 1
                         items:
                           type: object
                           properties:
                             date:
                               type: string
-                              example: '2026-10-30'
+                              example: '2026-12-26'
                             average:
                               type: number
-                              example: 46.01
+                              example: 45.58
                             min:
                               type: number
-                              example: 46.01
+                              example: 45.58
                             max:
                               type: number
-                              example: 46.01
+                              example: 45.58
                             report_count:
                               type: integer
                               example: 1
@@ -611,16 +612,17 @@ paths:
                     commodity_id: 1
                     market_id: 1
                     window:
-                      from: '2026-10-30'
-                      to: '2026-11-05'
+                      from: '2026-12-24'
+                      to: '2026-12-30'
                       days: 7
-                    average_price: 47.95
-                    report_count: 4
+                    average_price: 51.17
+                    median_price: 51.17
+                    report_count: 2
                     srp:
                       price: 43
-                      effective_date: '2026-10-05'
-                    difference: 4.95
-                    percent_difference: 11.51
+                      effective_date: '2026-11-30'
+                    difference: 8.17
+                    percent_difference: 19
                     status: above_srp
                 properties:
                   data:
@@ -637,19 +639,22 @@ paths:
                         properties:
                           from:
                             type: string
-                            example: '2026-10-30'
+                            example: '2026-12-24'
                           to:
                             type: string
-                            example: '2026-11-05'
+                            example: '2026-12-30'
                           days:
                             type: integer
                             example: 7
                       average_price:
                         type: number
-                        example: 47.95
+                        example: 51.17
+                      median_price:
+                        type: number
+                        example: 51.17
                       report_count:
                         type: integer
-                        example: 4
+                        example: 2
                       srp:
                         type: object
                         properties:
@@ -658,13 +663,13 @@ paths:
                             example: 43
                           effective_date:
                             type: string
-                            example: '2026-10-05'
+                            example: '2026-11-30'
                       difference:
                         type: number
-                        example: 4.95
+                        example: 8.17
                       percent_difference:
-                        type: number
-                        example: 11.51
+                        type: integer
+                        example: 19
                       status:
                         type: string
                         example: above_srp
@@ -736,19 +741,19 @@ paths:
                 example:
                   data:
                     -
-                      id: 1
+                      id: 2
                       name: 'Commonwealth Market'
                       city: 'Quezon City'
                       region: NCR
-                      created_at: '2026-11-04T18:17:18Z'
-                      updated_at: '2026-11-04T18:17:18Z'
+                      created_at: '2026-12-30T06:33:01Z'
+                      updated_at: '2026-12-30T06:33:01Z'
                     -
-                      id: 2
+                      id: 3
                       name: 'Mega Q-Mart'
                       city: 'Quezon City'
                       region: NCR
-                      created_at: '2026-11-04T18:17:18Z'
-                      updated_at: '2026-11-04T18:17:18Z'
+                      created_at: '2026-12-30T06:33:01Z'
+                      updated_at: '2026-12-30T06:33:01Z'
                   meta:
                     page: 1
                     per_page: 20
@@ -758,25 +763,25 @@ paths:
                     type: array
                     example:
                       -
-                        id: 1
+                        id: 2
                         name: 'Commonwealth Market'
                         city: 'Quezon City'
                         region: NCR
-                        created_at: '2026-11-04T18:17:18Z'
-                        updated_at: '2026-11-04T18:17:18Z'
+                        created_at: '2026-12-30T06:33:01Z'
+                        updated_at: '2026-12-30T06:33:01Z'
                       -
-                        id: 2
+                        id: 3
                         name: 'Mega Q-Mart'
                         city: 'Quezon City'
                         region: NCR
-                        created_at: '2026-11-04T18:17:18Z'
-                        updated_at: '2026-11-04T18:17:18Z'
+                        created_at: '2026-12-30T06:33:01Z'
+                        updated_at: '2026-12-30T06:33:01Z'
                     items:
                       type: object
                       properties:
                         id:
                           type: integer
-                          example: 1
+                          example: 2
                         name:
                           type: string
                           example: 'Commonwealth Market'
@@ -788,10 +793,10 @@ paths:
                           example: NCR
                         created_at:
                           type: string
-                          example: '2026-11-04T18:17:18Z'
+                          example: '2026-12-30T06:33:01Z'
                         updated_at:
                           type: string
-                          example: '2026-11-04T18:17:18Z'
+                          example: '2026-12-30T06:33:01Z'
                   meta:
                     type: object
                     properties:
@@ -854,11 +859,11 @@ paths:
                 example:
                   data:
                     id: 1
-                    name: 'Commonwealth Market'
-                    city: 'Quezon City'
+                    name: 'Selected NCR wet markets'
+                    city: 'Metro Manila'
                     region: NCR
-                    created_at: '2026-11-04T18:17:18Z'
-                    updated_at: '2026-11-04T18:17:18Z'
+                    created_at: '2026-12-30T06:33:01Z'
+                    updated_at: '2026-12-30T06:33:01Z'
                 properties:
                   data:
                     type: object
@@ -868,19 +873,19 @@ paths:
                         example: 1
                       name:
                         type: string
-                        example: 'Commonwealth Market'
+                        example: 'Selected NCR wet markets'
                       city:
                         type: string
-                        example: 'Quezon City'
+                        example: 'Metro Manila'
                       region:
                         type: string
                         example: NCR
                       created_at:
                         type: string
-                        example: '2026-11-04T18:17:18Z'
+                        example: '2026-12-30T06:33:01Z'
                       updated_at:
                         type: string
-                        example: '2026-11-04T18:17:18Z'
+                        example: '2026-12-30T06:33:01Z'
       tags:
         - Markets
       security: []
@@ -965,76 +970,38 @@ paths:
             description: 'Max 100.'
             example: 20
       responses:
-        200:
+        422:
           description: ''
           content:
             application/json:
               schema:
                 type: object
                 example:
-                  data:
-                    -
-                      id: 2
-                      commodity_id: 1
-                      price: 43
-                      effective_date: '2026-10-05'
-                      created_at: '2026-11-04T18:17:18Z'
-                    -
-                      id: 1
-                      commodity_id: 1
-                      price: 45
-                      effective_date: '2026-08-06'
-                      created_at: '2026-11-04T18:17:18Z'
-                  meta:
-                    page: 1
-                    per_page: 20
-                    total: 2
+                  error:
+                    code: validation_failed
+                    message: 'The given data was invalid.'
+                    details:
+                      commodity_id:
+                        - 'The commodity id field must be a string.'
                 properties:
-                  data:
-                    type: array
-                    example:
-                      -
-                        id: 2
-                        commodity_id: 1
-                        price: 43
-                        effective_date: '2026-10-05'
-                        created_at: '2026-11-04T18:17:18Z'
-                      -
-                        id: 1
-                        commodity_id: 1
-                        price: 45
-                        effective_date: '2026-08-06'
-                        created_at: '2026-11-04T18:17:18Z'
-                    items:
-                      type: object
-                      properties:
-                        id:
-                          type: integer
-                          example: 2
-                        commodity_id:
-                          type: integer
-                          example: 1
-                        price:
-                          type: integer
-                          example: 43
-                        effective_date:
-                          type: string
-                          example: '2026-10-05'
-                        created_at:
-                          type: string
-                          example: '2026-11-04T18:17:18Z'
-                  meta:
+                  error:
                     type: object
                     properties:
-                      page:
-                        type: integer
-                        example: 1
-                      per_page:
-                        type: integer
-                        example: 20
-                      total:
-                        type: integer
-                        example: 2
+                      code:
+                        type: string
+                        example: validation_failed
+                      message:
+                        type: string
+                        example: 'The given data was invalid.'
+                      details:
+                        type: object
+                        properties:
+                          commodity_id:
+                            type: array
+                            example:
+                              - 'The commodity id field must be a string.'
+                            items:
+                              type: string
       tags:
         - SRPs
       security: []
@@ -1063,8 +1030,8 @@ paths:
                   example: 22
                 effective_date:
                   type: string
-                  description: 'Must be a valid date in the format <code>Y-m-d</code>.'
-                  example: '2026-11-05'
+                  description: 'Must be a valid date in the format <code>Y-m-d</code>. Must be a date after or equal to <code>2000-01-01</code>.'
+                  example: '2026-01-24'
               required:
                 - commodity_id
                 - price
@@ -1091,7 +1058,7 @@ paths:
                   description: 'CSV with a header row: `commodity`, `price`, and optionally `unit` and `effective_date`. Max 1 MB. Must be a file. Must not be greater than 1024 kilobytes.'
                 effective_date:
                   type: string
-                  description: 'Used for rows without an `effective_date`. Must be a valid date in the format <code>Y-m-d</code>.'
+                  description: 'Used for rows without an `effective_date`. Must be a valid date in the format <code>Y-m-d</code>. Must be a date after or equal to <code>2000-01-01</code>.'
                   example: '2026-11-01'
               required:
                 - file
@@ -1142,32 +1109,32 @@ paths:
         -
           in: query
           name: from
-          description: 'Earliest report date (inclusive). Must be a valid date in the format <code>Y-m-d</code>.'
-          example: '2026-10-30'
+          description: 'Earliest report date (inclusive). Must be a valid date in the format <code>Y-m-d</code>. Must be a date after or equal to <code>2000-01-01</code>.'
+          example: '2026-12-24'
           required: false
           schema:
             type: string
-            description: 'Earliest report date (inclusive). Must be a valid date in the format <code>Y-m-d</code>.'
-            example: '2026-10-30'
+            description: 'Earliest report date (inclusive). Must be a valid date in the format <code>Y-m-d</code>. Must be a date after or equal to <code>2000-01-01</code>.'
+            example: '2026-12-24'
         -
           in: query
           name: to
-          description: 'Latest report date (inclusive). Must be a valid date in the format <code>Y-m-d</code>.'
-          example: '2026-11-05'
+          description: 'Latest report date (inclusive). Must be a valid date in the format <code>Y-m-d</code>. Must be a date after or equal to <code>2000-01-01</code>.'
+          example: '2026-12-30'
           required: false
           schema:
             type: string
-            description: 'Latest report date (inclusive). Must be a valid date in the format <code>Y-m-d</code>.'
-            example: '2026-11-05'
+            description: 'Latest report date (inclusive). Must be a valid date in the format <code>Y-m-d</code>. Must be a date after or equal to <code>2000-01-01</code>.'
+            example: '2026-12-30'
         -
           in: query
           name: page
-          description: 'Must be at least 1.'
+          description: 'Must be between 1 and 1000000.'
           example: 1
           required: false
           schema:
             type: integer
-            description: 'Must be at least 1.'
+            description: 'Must be between 1 and 1000000.'
             example: 1
         -
           in: query
@@ -1207,15 +1174,131 @@ paths:
               schema:
                 type: object
                 example:
-                  data: []
+                  data:
+                    -
+                      id: 82
+                      price: 56.76
+                      srp_price: 43
+                      flagged: true
+                      reported_at: '2026-12-28T11:55:00Z'
+                      commodity:
+                        id: 1
+                        name: 'Well-milled rice'
+                        category: Rice
+                        unit: kg
+                        created_at: '2026-12-30T06:33:01Z'
+                        updated_at: '2026-12-30T06:33:01Z'
+                      market:
+                        id: 1
+                        name: 'Selected NCR wet markets'
+                        city: 'Metro Manila'
+                        region: NCR
+                        created_at: '2026-12-30T06:33:01Z'
+                        updated_at: '2026-12-30T06:33:01Z'
+                      user_id: 2
+                      hidden_at: null
+                      created_at: '2026-12-28T11:55:00Z'
                   meta:
                     page: 1
                     per_page: 20
-                    total: 0
+                    total: 1
                 properties:
                   data:
                     type: array
-                    example: []
+                    example:
+                      -
+                        id: 82
+                        price: 56.76
+                        srp_price: 43
+                        flagged: true
+                        reported_at: '2026-12-28T11:55:00Z'
+                        commodity:
+                          id: 1
+                          name: 'Well-milled rice'
+                          category: Rice
+                          unit: kg
+                          created_at: '2026-12-30T06:33:01Z'
+                          updated_at: '2026-12-30T06:33:01Z'
+                        market:
+                          id: 1
+                          name: 'Selected NCR wet markets'
+                          city: 'Metro Manila'
+                          region: NCR
+                          created_at: '2026-12-30T06:33:01Z'
+                          updated_at: '2026-12-30T06:33:01Z'
+                        user_id: 2
+                        hidden_at: null
+                        created_at: '2026-12-28T11:55:00Z'
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                          example: 82
+                        price:
+                          type: number
+                          example: 56.76
+                        srp_price:
+                          type: integer
+                          example: 43
+                        flagged:
+                          type: boolean
+                          example: true
+                        reported_at:
+                          type: string
+                          example: '2026-12-28T11:55:00Z'
+                        commodity:
+                          type: object
+                          properties:
+                            id:
+                              type: integer
+                              example: 1
+                            name:
+                              type: string
+                              example: 'Well-milled rice'
+                            category:
+                              type: string
+                              example: Rice
+                            unit:
+                              type: string
+                              example: kg
+                            created_at:
+                              type: string
+                              example: '2026-12-30T06:33:01Z'
+                            updated_at:
+                              type: string
+                              example: '2026-12-30T06:33:01Z'
+                        market:
+                          type: object
+                          properties:
+                            id:
+                              type: integer
+                              example: 1
+                            name:
+                              type: string
+                              example: 'Selected NCR wet markets'
+                            city:
+                              type: string
+                              example: 'Metro Manila'
+                            region:
+                              type: string
+                              example: NCR
+                            created_at:
+                              type: string
+                              example: '2026-12-30T06:33:01Z'
+                            updated_at:
+                              type: string
+                              example: '2026-12-30T06:33:01Z'
+                        user_id:
+                          type: integer
+                          example: 2
+                        hidden_at:
+                          type: string
+                          example: null
+                          nullable: true
+                        created_at:
+                          type: string
+                          example: '2026-12-28T11:55:00Z'
                   meta:
                     type: object
                     properties:
@@ -1227,7 +1310,7 @@ paths:
                         example: 20
                       total:
                         type: integer
-                        example: 0
+                        example: 1
       tags:
         - 'Price reports'
       security: []
@@ -1260,12 +1343,132 @@ paths:
                   example: 52.5
                 reported_at:
                   type: string
-                  description: 'When the price was seen. Defaults to now. Must be a valid date. Must be a date before or equal to <code>now</code>.'
-                  example: '2026-11-05T04:27:26Z'
+                  description: 'When the price was seen. Defaults to now. Must be a valid date. Must be a date after or equal to <code>2000-01-01</code>. Must be a date before or equal to <code>now</code>.'
+                  example: '2026-12-30T05:33:01Z'
               required:
                 - commodity_id
                 - market_id
                 - price
+  '/api/v1/price-reports/{priceReport_id}':
+    get:
+      summary: 'Get a single price report'
+      operationId: getASinglePriceReport
+      description: 'Returns details for one price report. Hidden reports return 404 unless requested by an admin.'
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    id: 1
+                    price: 49.02
+                    srp_price: 43
+                    flagged: false
+                    reported_at: '2026-12-01T13:17:00Z'
+                    commodity:
+                      id: 1
+                      name: 'Well-milled rice'
+                      category: Rice
+                      unit: kg
+                      created_at: '2026-12-30T06:33:01Z'
+                      updated_at: '2026-12-30T06:33:01Z'
+                    market:
+                      id: 1
+                      name: 'Selected NCR wet markets'
+                      city: 'Metro Manila'
+                      region: NCR
+                      created_at: '2026-12-30T06:33:01Z'
+                      updated_at: '2026-12-30T06:33:01Z'
+                    user_id: 2
+                    hidden_at: null
+                    created_at: '2026-12-01T13:17:00Z'
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        example: 1
+                      price:
+                        type: number
+                        example: 49.02
+                      srp_price:
+                        type: integer
+                        example: 43
+                      flagged:
+                        type: boolean
+                        example: false
+                      reported_at:
+                        type: string
+                        example: '2026-12-01T13:17:00Z'
+                      commodity:
+                        type: object
+                        properties:
+                          id:
+                            type: integer
+                            example: 1
+                          name:
+                            type: string
+                            example: 'Well-milled rice'
+                          category:
+                            type: string
+                            example: Rice
+                          unit:
+                            type: string
+                            example: kg
+                          created_at:
+                            type: string
+                            example: '2026-12-30T06:33:01Z'
+                          updated_at:
+                            type: string
+                            example: '2026-12-30T06:33:01Z'
+                      market:
+                        type: object
+                        properties:
+                          id:
+                            type: integer
+                            example: 1
+                          name:
+                            type: string
+                            example: 'Selected NCR wet markets'
+                          city:
+                            type: string
+                            example: 'Metro Manila'
+                          region:
+                            type: string
+                            example: NCR
+                          created_at:
+                            type: string
+                            example: '2026-12-30T06:33:01Z'
+                          updated_at:
+                            type: string
+                            example: '2026-12-30T06:33:01Z'
+                      user_id:
+                        type: integer
+                        example: 2
+                      hidden_at:
+                        type: string
+                        example: null
+                        nullable: true
+                      created_at:
+                        type: string
+                        example: '2026-12-01T13:17:00Z'
+      tags:
+        - 'Price reports'
+      security: []
+    parameters:
+      -
+        in: path
+        name: priceReport_id
+        description: 'The ID of the priceReport.'
+        example: 1
+        required: true
+        schema:
+          type: integer
   '/api/v1/price-reports/{priceReport_id}/hide':
     post:
       summary: 'Hide a report'
@@ -1304,3 +1507,41 @@ paths:
         required: true
         schema:
           type: integer
+  /api/v1/stats:
+    get:
+      summary: 'Get summary statistics'
+      operationId: getSummaryStatistics
+      description: 'Returns total counts of tracked commodities, public markets, visible price reports, and flagged reports.'
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    commodities_count: 9
+                    markets_count: 5
+                    reports_count: 18
+                    flagged_count: 0
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      commodities_count:
+                        type: integer
+                        example: 9
+                      markets_count:
+                        type: integer
+                        example: 5
+                      reports_count:
+                        type: integer
+                        example: 18
+                      flagged_count:
+                        type: integer
+                        example: 0
+      tags:
+        - Stats
+      security: []
