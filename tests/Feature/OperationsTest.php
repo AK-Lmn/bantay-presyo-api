@@ -69,14 +69,15 @@ it('serves the API docs and a health check', function () {
     $this->get('/up')->assertOk();
 });
 
-it('reports unhealthy when the database is down', function () {
+// Uptime pings would otherwise keep the Neon database awake around the clock.
+it('stays healthy without touching the database', function () {
     config([
         'app.debug' => false,
         'database.connections.unreachable' => [...config('database.connections.pgsql'), 'port' => 1],
         'database.default' => 'unreachable',
     ]);
 
-    $this->get('/up')->assertServerError();
+    $this->get('/up')->assertOk();
 
     config(['database.default' => 'pgsql']);
 })->skip(fn () => DB::connection()->getDriverName() !== 'pgsql');
