@@ -130,6 +130,17 @@ async function loadDataset() {
   return fetchJson(datasetUrl);
 }
 
+async function fetchReports(marketId, from, to) {
+  const reports = [];
+  for (let page = 1; ; page++) {
+    const { data, meta } = await fetchJson(
+      `${API_BASE}/price-reports?market_id=${marketId}&from=${from}&to=${to}&per_page=100&page=${page}`,
+    );
+    reports.push(...data);
+    if (data.length === 0 || reports.length >= meta.total) return reports;
+  }
+}
+
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 async function main() {
@@ -161,11 +172,9 @@ async function main() {
 
   const from = observations[0].period;
   const to = observations.at(-1).period;
-  const { data: existing } = await fetchJson(
-    `${API_BASE}/price-reports?market_id=${market.id}&from=${from}&to=${to}&per_page=100`,
-  );
+  const existing = await fetchReports(market.id, from, to);
   const existingKeys = new Set(
-    existing.map((report) => `${report.commodity_id}:${report.reported_at.slice(0, 10)}`),
+    existing.map((report) => `${report.commodity.id}:${report.reported_at.slice(0, 10)}`),
   );
 
   let posted = 0;

@@ -57,6 +57,9 @@ jobs:
       - name: Pest
         run: vendor/bin/pest
 
+      - name: Sync script tests
+        run: node --test scripts/sync-da.test.mjs
+
   docker:
     runs-on: ubuntu-latest
 
