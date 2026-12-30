@@ -1556,8 +1556,8 @@ access-control-allow-origin: *
         &quot;name&quot;: &quot;Well-milled rice&quot;,
         &quot;category&quot;: &quot;Rice&quot;,
         &quot;unit&quot;: &quot;kg&quot;,
-        &quot;created_at&quot;: &quot;2026-12-30T06:33:01Z&quot;,
-        &quot;updated_at&quot;: &quot;2026-12-30T06:33:01Z&quot;
+        &quot;created_at&quot;: &quot;2026-12-30T06:42:23Z&quot;,
+        &quot;updated_at&quot;: &quot;2026-12-30T06:42:23Z&quot;
     }
 }</code>
  </pre>
@@ -1835,7 +1835,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
                value="2026-12-24"
                data-component="query">
     <br>
-<p>Start date (inclusive). Defaults to 29 days before <code>to</code>. Must be a valid date in the format <code>Y-m-d</code>. Must be a date after or equal to <code>2000-01-01</code>. Example: <code>2026-12-24</code></p>
+<p>Start date (inclusive). Defaults to 29 days before <code>to</code>. Must be a valid date in the format <code>Y-m-d</code>. Must be a date after or equal to <code>1900-01-01</code>. Example: <code>2026-12-24</code></p>
             </div>
                                     <div style="padding-left: 28px; clear: unset;">
                 <b style="line-height: 2;"><code>to</code></b>&nbsp;&nbsp;
@@ -1847,7 +1847,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
                value="2026-12-30"
                data-component="query">
     <br>
-<p>End date (inclusive). Defaults to today. Must be a valid date in the format <code>Y-m-d</code>. Must be a date after or equal to <code>2000-01-01</code>. Example: <code>2026-12-30</code></p>
+<p>End date (inclusive). Defaults to today. Must be a valid date in the format <code>Y-m-d</code>. Must be a date after or equal to <code>1900-01-01</code>. Example: <code>2026-12-30</code></p>
             </div>
                                     <div style="padding-left: 28px; clear: unset;">
                 <b style="line-height: 2;"><code>market_id</code></b>&nbsp;&nbsp;
@@ -2628,16 +2628,16 @@ access-control-allow-origin: *
             &quot;name&quot;: &quot;Commonwealth Market&quot;,
             &quot;city&quot;: &quot;Quezon City&quot;,
             &quot;region&quot;: &quot;NCR&quot;,
-            &quot;created_at&quot;: &quot;2026-12-30T06:33:01Z&quot;,
-            &quot;updated_at&quot;: &quot;2026-12-30T06:33:01Z&quot;
+            &quot;created_at&quot;: &quot;2026-12-30T06:42:23Z&quot;,
+            &quot;updated_at&quot;: &quot;2026-12-30T06:42:23Z&quot;
         },
         {
             &quot;id&quot;: 3,
             &quot;name&quot;: &quot;Mega Q-Mart&quot;,
             &quot;city&quot;: &quot;Quezon City&quot;,
             &quot;region&quot;: &quot;NCR&quot;,
-            &quot;created_at&quot;: &quot;2026-12-30T06:33:01Z&quot;,
-            &quot;updated_at&quot;: &quot;2026-12-30T06:33:01Z&quot;
+            &quot;created_at&quot;: &quot;2026-12-30T06:42:23Z&quot;,
+            &quot;updated_at&quot;: &quot;2026-12-30T06:42:23Z&quot;
         }
     ],
     &quot;meta&quot;: {
@@ -2827,8 +2827,8 @@ access-control-allow-origin: *
         &quot;name&quot;: &quot;Selected NCR wet markets&quot;,
         &quot;city&quot;: &quot;Metro Manila&quot;,
         &quot;region&quot;: &quot;NCR&quot;,
-        &quot;created_at&quot;: &quot;2026-12-30T06:33:01Z&quot;,
-        &quot;updated_at&quot;: &quot;2026-12-30T06:33:01Z&quot;
+        &quot;created_at&quot;: &quot;2026-12-30T06:42:23Z&quot;,
+        &quot;updated_at&quot;: &quot;2026-12-30T06:42:23Z&quot;
     }
 }</code>
  </pre>
@@ -3440,7 +3440,11 @@ You can check the Dev Tools console for debugging information.</code></pre>
     <pre><code class="language-bash">curl --request GET \
     --get "https://bantay-presyo-api.onrender.com/api/v1/srps?commodity_id=1&amp;page=1&amp;per_page=20" \
     --header "Content-Type: application/json" \
-    --header "Accept: application/json"</code></pre></div>
+    --header "Accept: application/json" \
+    --data "{
+    \"commodity_id\": 16
+}"
+</code></pre></div>
 
 
 <div class="javascript-example">
@@ -3461,17 +3465,21 @@ const headers = {
     "Accept": "application/json",
 };
 
+let body = {
+    "commodity_id": 16
+};
 
 fetch(url, {
     method: "GET",
     headers,
+    body: JSON.stringify(body),
 }).then(response =&gt; response.json());</code></pre></div>
 
 </span>
 
 <span id="example-responses-GETapi-v1-srps">
             <blockquote>
-            <p>Example response (422):</p>
+            <p>Example response (200):</p>
         </blockquote>
                 <details class="annotation">
             <summary style="cursor: pointer;">
@@ -3485,14 +3493,11 @@ access-control-allow-origin: *
  </code></pre></details>         <pre>
 
 <code class="language-json" style="max-height: 300px;">{
-    &quot;error&quot;: {
-        &quot;code&quot;: &quot;validation_failed&quot;,
-        &quot;message&quot;: &quot;The given data was invalid.&quot;,
-        &quot;details&quot;: {
-            &quot;commodity_id&quot;: [
-                &quot;The commodity id field must be a string.&quot;
-            ]
-        }
+    &quot;data&quot;: [],
+    &quot;meta&quot;: {
+        &quot;page&quot;: 1,
+        &quot;per_page&quot;: 20,
+        &quot;total&quot;: 0
     }
 }</code>
  </pre>
@@ -3605,7 +3610,20 @@ You can check the Dev Tools console for debugging information.</code></pre>
     <br>
 <p>Max 100. Example: <code>20</code></p>
             </div>
-                </form>
+                        <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
+        <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>commodity_id</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="commodity_id"                data-endpoint="GETapi-v1-srps"
+               value="16"
+               data-component="body">
+    <br>
+<p>Example: <code>16</code></p>
+        </div>
+        </form>
 
                     <h2 id="srps-POSTapi-v1-srps">POST api/v1/srps</h2>
 
@@ -3628,7 +3646,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --data "{
     \"commodity_id\": 16,
     \"price\": 22,
-    \"effective_date\": \"2026-01-24\"
+    \"effective_date\": \"1964-10-28\"
 }"
 </code></pre></div>
 
@@ -3647,7 +3665,7 @@ const headers = {
 let body = {
     "commodity_id": 16,
     "price": 22,
-    "effective_date": "2026-01-24"
+    "effective_date": "1964-10-28"
 };
 
 fetch(url, {
@@ -3775,10 +3793,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="effective_date"                data-endpoint="POSTapi-v1-srps"
-               value="2026-01-24"
+               value="1964-10-28"
                data-component="body">
     <br>
-<p>Must be a valid date in the format <code>Y-m-d</code>. Must be a date after or equal to <code>2000-01-01</code>. Example: <code>2026-01-24</code></p>
+<p>Must be a valid date in the format <code>Y-m-d</code>. Must be a date after or equal to <code>1900-01-01</code>. Example: <code>1964-10-28</code></p>
         </div>
         </form>
 
@@ -3803,7 +3821,7 @@ and every bad row is listed in <code>error.details.file</code>. See <code>docs/s
     --header "Content-Type: multipart/form-data" \
     --header "Accept: application/json" \
     --form "effective_date=2026-11-01"\
-    --form "file=@/tmp/phpIVtRQh" </code></pre></div>
+    --form "file=@/tmp/phpVl0g0j" </code></pre></div>
 
 
 <div class="javascript-example">
@@ -3925,7 +3943,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
                value=""
                data-component="body">
     <br>
-<p>CSV with a header row: <code>commodity</code>, <code>price</code>, and optionally <code>unit</code> and <code>effective_date</code>. Max 1 MB. Must be a file. Must not be greater than 1024 kilobytes. Example: <code>/tmp/phpIVtRQh</code></p>
+<p>CSV with a header row: <code>commodity</code>, <code>price</code>, and optionally <code>unit</code> and <code>effective_date</code>. Max 1 MB. Must be a file. Must not be greater than 1024 kilobytes. Example: <code>/tmp/phpVl0g0j</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>effective_date</code></b>&nbsp;&nbsp;
@@ -3937,7 +3955,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
                value="2026-11-01"
                data-component="body">
     <br>
-<p>Used for rows without an <code>effective_date</code>. Must be a valid date in the format <code>Y-m-d</code>. Must be a date after or equal to <code>2000-01-01</code>. Example: <code>2026-11-01</code></p>
+<p>Used for rows without an <code>effective_date</code>. Must be a valid date in the format <code>Y-m-d</code>. Must be a date after or equal to <code>1900-01-01</code>. Example: <code>2026-11-01</code></p>
         </div>
         </form>
 
@@ -4161,16 +4179,16 @@ access-control-allow-origin: *
                 &quot;name&quot;: &quot;Well-milled rice&quot;,
                 &quot;category&quot;: &quot;Rice&quot;,
                 &quot;unit&quot;: &quot;kg&quot;,
-                &quot;created_at&quot;: &quot;2026-12-30T06:33:01Z&quot;,
-                &quot;updated_at&quot;: &quot;2026-12-30T06:33:01Z&quot;
+                &quot;created_at&quot;: &quot;2026-12-30T06:42:23Z&quot;,
+                &quot;updated_at&quot;: &quot;2026-12-30T06:42:23Z&quot;
             },
             &quot;market&quot;: {
                 &quot;id&quot;: 1,
                 &quot;name&quot;: &quot;Selected NCR wet markets&quot;,
                 &quot;city&quot;: &quot;Metro Manila&quot;,
                 &quot;region&quot;: &quot;NCR&quot;,
-                &quot;created_at&quot;: &quot;2026-12-30T06:33:01Z&quot;,
-                &quot;updated_at&quot;: &quot;2026-12-30T06:33:01Z&quot;
+                &quot;created_at&quot;: &quot;2026-12-30T06:42:23Z&quot;,
+                &quot;updated_at&quot;: &quot;2026-12-30T06:42:23Z&quot;
             },
             &quot;user_id&quot;: 2,
             &quot;hidden_at&quot;: null,
@@ -4291,7 +4309,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
                value="2026-12-24"
                data-component="query">
     <br>
-<p>Earliest report date (inclusive). Must be a valid date in the format <code>Y-m-d</code>. Must be a date after or equal to <code>2000-01-01</code>. Example: <code>2026-12-24</code></p>
+<p>Earliest report date (inclusive). Must be a valid date in the format <code>Y-m-d</code>. Must be a date after or equal to <code>1900-01-01</code>. Example: <code>2026-12-24</code></p>
             </div>
                                     <div style="padding-left: 28px; clear: unset;">
                 <b style="line-height: 2;"><code>to</code></b>&nbsp;&nbsp;
@@ -4303,7 +4321,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
                value="2026-12-30"
                data-component="query">
     <br>
-<p>Latest report date (inclusive). Must be a valid date in the format <code>Y-m-d</code>. Must be a date after or equal to <code>2000-01-01</code>. Example: <code>2026-12-30</code></p>
+<p>Latest report date (inclusive). Must be a valid date in the format <code>Y-m-d</code>. Must be a date after or equal to <code>1900-01-01</code>. Example: <code>2026-12-30</code></p>
             </div>
                                     <div style="padding-left: 28px; clear: unset;">
                 <b style="line-height: 2;"><code>page</code></b>&nbsp;&nbsp;
@@ -4438,16 +4456,16 @@ access-control-allow-origin: *
             &quot;name&quot;: &quot;Well-milled rice&quot;,
             &quot;category&quot;: &quot;Rice&quot;,
             &quot;unit&quot;: &quot;kg&quot;,
-            &quot;created_at&quot;: &quot;2026-12-30T06:33:01Z&quot;,
-            &quot;updated_at&quot;: &quot;2026-12-30T06:33:01Z&quot;
+            &quot;created_at&quot;: &quot;2026-12-30T06:42:23Z&quot;,
+            &quot;updated_at&quot;: &quot;2026-12-30T06:42:23Z&quot;
         },
         &quot;market&quot;: {
             &quot;id&quot;: 1,
             &quot;name&quot;: &quot;Selected NCR wet markets&quot;,
             &quot;city&quot;: &quot;Metro Manila&quot;,
             &quot;region&quot;: &quot;NCR&quot;,
-            &quot;created_at&quot;: &quot;2026-12-30T06:33:01Z&quot;,
-            &quot;updated_at&quot;: &quot;2026-12-30T06:33:01Z&quot;
+            &quot;created_at&quot;: &quot;2026-12-30T06:42:23Z&quot;,
+            &quot;updated_at&quot;: &quot;2026-12-30T06:42:23Z&quot;
         },
         &quot;user_id&quot;: 2,
         &quot;hidden_at&quot;: null,
@@ -4566,7 +4584,7 @@ Limited to 10 reports a minute and 200 a day per user.</p>
     \"commodity_id\": 1,
     \"market_id\": 1,
     \"price\": 52.5,
-    \"reported_at\": \"2026-12-30T05:33:01Z\"
+    \"reported_at\": \"2026-12-30T05:42:24Z\"
 }"
 </code></pre></div>
 
@@ -4586,7 +4604,7 @@ let body = {
     "commodity_id": 1,
     "market_id": 1,
     "price": 52.5,
-    "reported_at": "2026-12-30T05:33:01Z"
+    "reported_at": "2026-12-30T05:42:24Z"
 };
 
 fetch(url, {
@@ -4726,10 +4744,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="reported_at"                data-endpoint="POSTapi-v1-price-reports"
-               value="2026-12-30T05:33:01Z"
+               value="2026-12-30T05:42:24Z"
                data-component="body">
     <br>
-<p>When the price was seen. Defaults to now. Must be a valid date. Must be a date after or equal to <code>2000-01-01</code>. Must be a date before or equal to <code>now</code>. Example: <code>2026-12-30T05:33:01Z</code></p>
+<p>When the price was seen. Defaults to now. Must be a valid date. Must be a date after or equal to <code>1900-01-01</code>. Must be a date before or equal to <code>now</code>. Example: <code>2026-12-30T05:42:24Z</code></p>
         </div>
         </form>
 

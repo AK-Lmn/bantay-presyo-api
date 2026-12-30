@@ -34,9 +34,18 @@ it('answers bad query strings with a client error', function (string $path, int 
     'reports to year 0' => ['price-reports?to=0000-01-01', 422],
 ]);
 
-it('still accepts empty paging and filter values', function () {
-    $this->getJson('/api/v1/commodities?page=&q=&per_page=')->assertOk();
-});
+it('still accepts loose values that worked before', function (string $path) {
+    $this->getJson("/api/v1/{$path}")->assertOk();
+})->with([
+    'commodities?page=&q=&per_page=', 'commodities?page=0', 'markets?page=abc', 'srps?per_page=20.5', 'srps?commodity_id=1',
+    'price-reports?from=1970-01-01', 'commodities/1/trend?from=1970-01-01&to=1970-02-01',
+]);
+
+it('rejects email addresses the mailer cannot send to', function (string $email) {
+    $this->postJson('/api/v1/auth/register', [
+        'name' => 'Maria', 'email' => $email, 'password' => 'secret-pass', 'password_confirmation' => 'secret-pass',
+    ])->assertUnprocessable();
+})->with(['a(c)@example.com', 'ü@example.com']);
 
 it('rejects malformed tokens', function (string $token) {
     $this->withToken($token)->postJson('/api/v1/auth/logout')->assertUnauthorized();

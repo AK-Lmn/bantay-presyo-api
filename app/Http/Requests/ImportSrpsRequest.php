@@ -13,7 +13,7 @@ class ImportSrpsRequest extends FormRequest
     {
         return [
             'file' => ['required', 'file', 'mimes:csv,txt', 'max:1024'],
-            'effective_date' => ['sometimes', 'date_format:Y-m-d', EarliestDate::RULE],
+            'effective_date' => ['bail', 'sometimes', 'string', 'date_format:Y-m-d', EarliestDate::RULE],
         ];
     }
 

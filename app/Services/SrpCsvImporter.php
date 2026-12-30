@@ -211,7 +211,7 @@ class SrpCsvImporter
 
         $date = Carbon::canBeCreatedFromFormat($raw, 'Y-m-d') ? Carbon::createFromFormat('Y-m-d', $raw) : null;
 
-        if ($date === null || $date->format('Y-m-d') !== $raw || $date->year < 2000) {
+        if ($date === null || $date->format('Y-m-d') !== $raw || $date->year < 1900) {
             $error = "invalid effective_date \"{$raw}\", expected YYYY-MM-DD.";
 
             return null;

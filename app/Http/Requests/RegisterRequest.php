@@ -15,7 +15,7 @@ class RegisterRequest extends FormRequest
     {
         return [
             'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
+            'email' => ['required', 'string', 'email:rfc,filter', 'max:255', 'unique:users,email'],
             'password' => ['required', 'string', 'confirmed', Password::min(8), new BcryptLength],
             'password_confirmation' => ['required', 'string'],
             'device_name' => ['sometimes', 'string', 'max:100'],

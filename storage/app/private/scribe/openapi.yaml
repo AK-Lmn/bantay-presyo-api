@@ -368,8 +368,8 @@ paths:
                     name: 'Well-milled rice'
                     category: Rice
                     unit: kg
-                    created_at: '2026-12-30T06:33:01Z'
-                    updated_at: '2026-12-30T06:33:01Z'
+                    created_at: '2026-12-30T06:42:23Z'
+                    updated_at: '2026-12-30T06:42:23Z'
                 properties:
                   data:
                     type: object
@@ -388,10 +388,10 @@ paths:
                         example: kg
                       created_at:
                         type: string
-                        example: '2026-12-30T06:33:01Z'
+                        example: '2026-12-30T06:42:23Z'
                       updated_at:
                         type: string
-                        example: '2026-12-30T06:33:01Z'
+                        example: '2026-12-30T06:42:23Z'
       tags:
         - Commodities
       security: []
@@ -448,22 +448,22 @@ paths:
         -
           in: query
           name: from
-          description: 'Start date (inclusive). Defaults to 29 days before `to`. Must be a valid date in the format <code>Y-m-d</code>. Must be a date after or equal to <code>2000-01-01</code>.'
+          description: 'Start date (inclusive). Defaults to 29 days before `to`. Must be a valid date in the format <code>Y-m-d</code>. Must be a date after or equal to <code>1900-01-01</code>.'
           example: '2026-12-24'
           required: false
           schema:
             type: string
-            description: 'Start date (inclusive). Defaults to 29 days before `to`. Must be a valid date in the format <code>Y-m-d</code>. Must be a date after or equal to <code>2000-01-01</code>.'
+            description: 'Start date (inclusive). Defaults to 29 days before `to`. Must be a valid date in the format <code>Y-m-d</code>. Must be a date after or equal to <code>1900-01-01</code>.'
             example: '2026-12-24'
         -
           in: query
           name: to
-          description: 'End date (inclusive). Defaults to today. Must be a valid date in the format <code>Y-m-d</code>. Must be a date after or equal to <code>2000-01-01</code>.'
+          description: 'End date (inclusive). Defaults to today. Must be a valid date in the format <code>Y-m-d</code>. Must be a date after or equal to <code>1900-01-01</code>.'
           example: '2026-12-30'
           required: false
           schema:
             type: string
-            description: 'End date (inclusive). Defaults to today. Must be a valid date in the format <code>Y-m-d</code>. Must be a date after or equal to <code>2000-01-01</code>.'
+            description: 'End date (inclusive). Defaults to today. Must be a valid date in the format <code>Y-m-d</code>. Must be a date after or equal to <code>1900-01-01</code>.'
             example: '2026-12-30'
         -
           in: query
@@ -745,15 +745,15 @@ paths:
                       name: 'Commonwealth Market'
                       city: 'Quezon City'
                       region: NCR
-                      created_at: '2026-12-30T06:33:01Z'
-                      updated_at: '2026-12-30T06:33:01Z'
+                      created_at: '2026-12-30T06:42:23Z'
+                      updated_at: '2026-12-30T06:42:23Z'
                     -
                       id: 3
                       name: 'Mega Q-Mart'
                       city: 'Quezon City'
                       region: NCR
-                      created_at: '2026-12-30T06:33:01Z'
-                      updated_at: '2026-12-30T06:33:01Z'
+                      created_at: '2026-12-30T06:42:23Z'
+                      updated_at: '2026-12-30T06:42:23Z'
                   meta:
                     page: 1
                     per_page: 20
@@ -767,15 +767,15 @@ paths:
                         name: 'Commonwealth Market'
                         city: 'Quezon City'
                         region: NCR
-                        created_at: '2026-12-30T06:33:01Z'
-                        updated_at: '2026-12-30T06:33:01Z'
+                        created_at: '2026-12-30T06:42:23Z'
+                        updated_at: '2026-12-30T06:42:23Z'
                       -
                         id: 3
                         name: 'Mega Q-Mart'
                         city: 'Quezon City'
                         region: NCR
-                        created_at: '2026-12-30T06:33:01Z'
-                        updated_at: '2026-12-30T06:33:01Z'
+                        created_at: '2026-12-30T06:42:23Z'
+                        updated_at: '2026-12-30T06:42:23Z'
                     items:
                       type: object
                       properties:
@@ -793,10 +793,10 @@ paths:
                           example: NCR
                         created_at:
                           type: string
-                          example: '2026-12-30T06:33:01Z'
+                          example: '2026-12-30T06:42:23Z'
                         updated_at:
                           type: string
-                          example: '2026-12-30T06:33:01Z'
+                          example: '2026-12-30T06:42:23Z'
                   meta:
                     type: object
                     properties:
@@ -862,8 +862,8 @@ paths:
                     name: 'Selected NCR wet markets'
                     city: 'Metro Manila'
                     region: NCR
-                    created_at: '2026-12-30T06:33:01Z'
-                    updated_at: '2026-12-30T06:33:01Z'
+                    created_at: '2026-12-30T06:42:23Z'
+                    updated_at: '2026-12-30T06:42:23Z'
                 properties:
                   data:
                     type: object
@@ -882,10 +882,10 @@ paths:
                         example: NCR
                       created_at:
                         type: string
-                        example: '2026-12-30T06:33:01Z'
+                        example: '2026-12-30T06:42:23Z'
                       updated_at:
                         type: string
-                        example: '2026-12-30T06:33:01Z'
+                        example: '2026-12-30T06:42:23Z'
       tags:
         - Markets
       security: []
@@ -970,40 +970,48 @@ paths:
             description: 'Max 100.'
             example: 20
       responses:
-        422:
+        200:
           description: ''
           content:
             application/json:
               schema:
                 type: object
                 example:
-                  error:
-                    code: validation_failed
-                    message: 'The given data was invalid.'
-                    details:
-                      commodity_id:
-                        - 'The commodity id field must be a string.'
+                  data: []
+                  meta:
+                    page: 1
+                    per_page: 20
+                    total: 0
                 properties:
-                  error:
+                  data:
+                    type: array
+                    example: []
+                  meta:
                     type: object
                     properties:
-                      code:
-                        type: string
-                        example: validation_failed
-                      message:
-                        type: string
-                        example: 'The given data was invalid.'
-                      details:
-                        type: object
-                        properties:
-                          commodity_id:
-                            type: array
-                            example:
-                              - 'The commodity id field must be a string.'
-                            items:
-                              type: string
+                      page:
+                        type: integer
+                        example: 1
+                      per_page:
+                        type: integer
+                        example: 20
+                      total:
+                        type: integer
+                        example: 0
       tags:
         - SRPs
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                commodity_id:
+                  type: integer
+                  description: ''
+                  example: 16
+                  nullable: true
       security: []
     post:
       summary: ''
@@ -1030,8 +1038,8 @@ paths:
                   example: 22
                 effective_date:
                   type: string
-                  description: 'Must be a valid date in the format <code>Y-m-d</code>. Must be a date after or equal to <code>2000-01-01</code>.'
-                  example: '2026-01-24'
+                  description: 'Must be a valid date in the format <code>Y-m-d</code>. Must be a date after or equal to <code>1900-01-01</code>.'
+                  example: '1964-10-28'
               required:
                 - commodity_id
                 - price
@@ -1058,7 +1066,7 @@ paths:
                   description: 'CSV with a header row: `commodity`, `price`, and optionally `unit` and `effective_date`. Max 1 MB. Must be a file. Must not be greater than 1024 kilobytes.'
                 effective_date:
                   type: string
-                  description: 'Used for rows without an `effective_date`. Must be a valid date in the format <code>Y-m-d</code>. Must be a date after or equal to <code>2000-01-01</code>.'
+                  description: 'Used for rows without an `effective_date`. Must be a valid date in the format <code>Y-m-d</code>. Must be a date after or equal to <code>1900-01-01</code>.'
                   example: '2026-11-01'
               required:
                 - file
@@ -1109,22 +1117,22 @@ paths:
         -
           in: query
           name: from
-          description: 'Earliest report date (inclusive). Must be a valid date in the format <code>Y-m-d</code>. Must be a date after or equal to <code>2000-01-01</code>.'
+          description: 'Earliest report date (inclusive). Must be a valid date in the format <code>Y-m-d</code>. Must be a date after or equal to <code>1900-01-01</code>.'
           example: '2026-12-24'
           required: false
           schema:
             type: string
-            description: 'Earliest report date (inclusive). Must be a valid date in the format <code>Y-m-d</code>. Must be a date after or equal to <code>2000-01-01</code>.'
+            description: 'Earliest report date (inclusive). Must be a valid date in the format <code>Y-m-d</code>. Must be a date after or equal to <code>1900-01-01</code>.'
             example: '2026-12-24'
         -
           in: query
           name: to
-          description: 'Latest report date (inclusive). Must be a valid date in the format <code>Y-m-d</code>. Must be a date after or equal to <code>2000-01-01</code>.'
+          description: 'Latest report date (inclusive). Must be a valid date in the format <code>Y-m-d</code>. Must be a date after or equal to <code>1900-01-01</code>.'
           example: '2026-12-30'
           required: false
           schema:
             type: string
-            description: 'Latest report date (inclusive). Must be a valid date in the format <code>Y-m-d</code>. Must be a date after or equal to <code>2000-01-01</code>.'
+            description: 'Latest report date (inclusive). Must be a valid date in the format <code>Y-m-d</code>. Must be a date after or equal to <code>1900-01-01</code>.'
             example: '2026-12-30'
         -
           in: query
@@ -1186,15 +1194,15 @@ paths:
                         name: 'Well-milled rice'
                         category: Rice
                         unit: kg
-                        created_at: '2026-12-30T06:33:01Z'
-                        updated_at: '2026-12-30T06:33:01Z'
+                        created_at: '2026-12-30T06:42:23Z'
+                        updated_at: '2026-12-30T06:42:23Z'
                       market:
                         id: 1
                         name: 'Selected NCR wet markets'
                         city: 'Metro Manila'
                         region: NCR
-                        created_at: '2026-12-30T06:33:01Z'
-                        updated_at: '2026-12-30T06:33:01Z'
+                        created_at: '2026-12-30T06:42:23Z'
+                        updated_at: '2026-12-30T06:42:23Z'
                       user_id: 2
                       hidden_at: null
                       created_at: '2026-12-28T11:55:00Z'
@@ -1217,15 +1225,15 @@ paths:
                           name: 'Well-milled rice'
                           category: Rice
                           unit: kg
-                          created_at: '2026-12-30T06:33:01Z'
-                          updated_at: '2026-12-30T06:33:01Z'
+                          created_at: '2026-12-30T06:42:23Z'
+                          updated_at: '2026-12-30T06:42:23Z'
                         market:
                           id: 1
                           name: 'Selected NCR wet markets'
                           city: 'Metro Manila'
                           region: NCR
-                          created_at: '2026-12-30T06:33:01Z'
-                          updated_at: '2026-12-30T06:33:01Z'
+                          created_at: '2026-12-30T06:42:23Z'
+                          updated_at: '2026-12-30T06:42:23Z'
                         user_id: 2
                         hidden_at: null
                         created_at: '2026-12-28T11:55:00Z'
@@ -1264,10 +1272,10 @@ paths:
                               example: kg
                             created_at:
                               type: string
-                              example: '2026-12-30T06:33:01Z'
+                              example: '2026-12-30T06:42:23Z'
                             updated_at:
                               type: string
-                              example: '2026-12-30T06:33:01Z'
+                              example: '2026-12-30T06:42:23Z'
                         market:
                           type: object
                           properties:
@@ -1285,10 +1293,10 @@ paths:
                               example: NCR
                             created_at:
                               type: string
-                              example: '2026-12-30T06:33:01Z'
+                              example: '2026-12-30T06:42:23Z'
                             updated_at:
                               type: string
-                              example: '2026-12-30T06:33:01Z'
+                              example: '2026-12-30T06:42:23Z'
                         user_id:
                           type: integer
                           example: 2
@@ -1343,8 +1351,8 @@ paths:
                   example: 52.5
                 reported_at:
                   type: string
-                  description: 'When the price was seen. Defaults to now. Must be a valid date. Must be a date after or equal to <code>2000-01-01</code>. Must be a date before or equal to <code>now</code>.'
-                  example: '2026-12-30T05:33:01Z'
+                  description: 'When the price was seen. Defaults to now. Must be a valid date. Must be a date after or equal to <code>1900-01-01</code>. Must be a date before or equal to <code>now</code>.'
+                  example: '2026-12-30T05:42:24Z'
               required:
                 - commodity_id
                 - market_id
@@ -1374,15 +1382,15 @@ paths:
                       name: 'Well-milled rice'
                       category: Rice
                       unit: kg
-                      created_at: '2026-12-30T06:33:01Z'
-                      updated_at: '2026-12-30T06:33:01Z'
+                      created_at: '2026-12-30T06:42:23Z'
+                      updated_at: '2026-12-30T06:42:23Z'
                     market:
                       id: 1
                       name: 'Selected NCR wet markets'
                       city: 'Metro Manila'
                       region: NCR
-                      created_at: '2026-12-30T06:33:01Z'
-                      updated_at: '2026-12-30T06:33:01Z'
+                      created_at: '2026-12-30T06:42:23Z'
+                      updated_at: '2026-12-30T06:42:23Z'
                     user_id: 2
                     hidden_at: null
                     created_at: '2026-12-01T13:17:00Z'
@@ -1422,10 +1430,10 @@ paths:
                             example: kg
                           created_at:
                             type: string
-                            example: '2026-12-30T06:33:01Z'
+                            example: '2026-12-30T06:42:23Z'
                           updated_at:
                             type: string
-                            example: '2026-12-30T06:33:01Z'
+                            example: '2026-12-30T06:42:23Z'
                       market:
                         type: object
                         properties:
@@ -1443,10 +1451,10 @@ paths:
                             example: NCR
                           created_at:
                             type: string
-                            example: '2026-12-30T06:33:01Z'
+                            example: '2026-12-30T06:42:23Z'
                           updated_at:
                             type: string
-                            example: '2026-12-30T06:33:01Z'
+                            example: '2026-12-30T06:42:23Z'
                       user_id:
                         type: integer
                         example: 2

@@ -10,7 +10,7 @@
     ],
     "info": {
         "name": "Bantay Presyo API",
-        "_postman_id": "a78e9a38-d2b2-42fe-bfae-78f46aa6179a",
+        "_postman_id": "35feb67c-0098-4fa8-94bd-80b69270d2a8",
         "description": "Market prices of basic goods in the Philippines, compared against DTI suggested retail prices (SRP).",
         "schema": "https:\/\/schema.getpostman.com\/json\/collection\/v2.1.0\/collection.json"
     },
@@ -409,7 +409,7 @@
                                 }
                             ],
                             "code": 200,
-                            "body": "{\"data\":{\"id\":1,\"name\":\"Well-milled rice\",\"category\":\"Rice\",\"unit\":\"kg\",\"created_at\":\"2026-12-30T06:33:01Z\",\"updated_at\":\"2026-12-30T06:33:01Z\"}}",
+                            "body": "{\"data\":{\"id\":1,\"name\":\"Well-milled rice\",\"category\":\"Rice\",\"unit\":\"kg\",\"created_at\":\"2026-12-30T06:42:23Z\",\"updated_at\":\"2026-12-30T06:42:23Z\"}}",
                             "name": ""
                         }
                     ]
@@ -424,13 +424,13 @@
                                 {
                                     "key": "from",
                                     "value": "2026-12-24",
-                                    "description": "Start date (inclusive). Defaults to 29 days before `to`. Must be a valid date in the format Y-m-d. Must be a date after or equal to 2000-01-01.",
+                                    "description": "Start date (inclusive). Defaults to 29 days before `to`. Must be a valid date in the format Y-m-d. Must be a date after or equal to 1900-01-01.",
                                     "disabled": false
                                 },
                                 {
                                     "key": "to",
                                     "value": "2026-12-30",
-                                    "description": "End date (inclusive). Defaults to today. Must be a valid date in the format Y-m-d. Must be a date after or equal to 2000-01-01.",
+                                    "description": "End date (inclusive). Defaults to today. Must be a valid date in the format Y-m-d. Must be a date after or equal to 1900-01-01.",
                                     "disabled": false
                                 },
                                 {
@@ -753,7 +753,7 @@
                                 }
                             ],
                             "code": 200,
-                            "body": "{\"data\":[{\"id\":2,\"name\":\"Commonwealth Market\",\"city\":\"Quezon City\",\"region\":\"NCR\",\"created_at\":\"2026-12-30T06:33:01Z\",\"updated_at\":\"2026-12-30T06:33:01Z\"},{\"id\":3,\"name\":\"Mega Q-Mart\",\"city\":\"Quezon City\",\"region\":\"NCR\",\"created_at\":\"2026-12-30T06:33:01Z\",\"updated_at\":\"2026-12-30T06:33:01Z\"}],\"meta\":{\"page\":1,\"per_page\":20,\"total\":2}}",
+                            "body": "{\"data\":[{\"id\":2,\"name\":\"Commonwealth Market\",\"city\":\"Quezon City\",\"region\":\"NCR\",\"created_at\":\"2026-12-30T06:42:23Z\",\"updated_at\":\"2026-12-30T06:42:23Z\"},{\"id\":3,\"name\":\"Mega Q-Mart\",\"city\":\"Quezon City\",\"region\":\"NCR\",\"created_at\":\"2026-12-30T06:42:23Z\",\"updated_at\":\"2026-12-30T06:42:23Z\"}],\"meta\":{\"page\":1,\"per_page\":20,\"total\":2}}",
                             "name": ""
                         }
                     ]
@@ -817,7 +817,7 @@
                                 }
                             ],
                             "code": 200,
-                            "body": "{\"data\":{\"id\":1,\"name\":\"Selected NCR wet markets\",\"city\":\"Metro Manila\",\"region\":\"NCR\",\"created_at\":\"2026-12-30T06:33:01Z\",\"updated_at\":\"2026-12-30T06:33:01Z\"}}",
+                            "body": "{\"data\":{\"id\":1,\"name\":\"Selected NCR wet markets\",\"city\":\"Metro Manila\",\"region\":\"NCR\",\"created_at\":\"2026-12-30T06:42:23Z\",\"updated_at\":\"2026-12-30T06:42:23Z\"}}",
                             "name": ""
                         }
                     ]
@@ -964,7 +964,10 @@
                                 "value": "application\/json"
                             }
                         ],
-                        "body": null,
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"commodity_id\":16}"
+                        },
                         "description": "",
                         "auth": {
                             "type": "noauth"
@@ -994,8 +997,8 @@
                                     "value": "*"
                                 }
                             ],
-                            "code": 422,
-                            "body": "{\"error\":{\"code\":\"validation_failed\",\"message\":\"The given data was invalid.\",\"details\":{\"commodity_id\":[\"The commodity id field must be a string.\"]}}}",
+                            "code": 200,
+                            "body": "{\"data\":[],\"meta\":{\"page\":1,\"per_page\":20,\"total\":0}}",
                             "name": ""
                         }
                     ]
@@ -1022,7 +1025,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"commodity_id\":16,\"price\":22,\"effective_date\":\"2026-01-24\"}"
+                            "raw": "{\"commodity_id\":16,\"price\":22,\"effective_date\":\"1964-10-28\"}"
                         },
                         "description": ""
                     },
@@ -1055,7 +1058,7 @@
                                     "key": "effective_date",
                                     "value": "2026-11-01",
                                     "type": "text",
-                                    "description": "Used for rows without an `effective_date`. Must be a valid date in the format <code>Y-m-d<\/code>. Must be a date after or equal to <code>2000-01-01<\/code>."
+                                    "description": "Used for rows without an `effective_date`. Must be a valid date in the format <code>Y-m-d<\/code>. Must be a date after or equal to <code>1900-01-01<\/code>."
                                 },
                                 {
                                     "key": "file",
@@ -1129,13 +1132,13 @@
                                 {
                                     "key": "from",
                                     "value": "2026-12-24",
-                                    "description": "Earliest report date (inclusive). Must be a valid date in the format Y-m-d. Must be a date after or equal to 2000-01-01.",
+                                    "description": "Earliest report date (inclusive). Must be a valid date in the format Y-m-d. Must be a date after or equal to 1900-01-01.",
                                     "disabled": false
                                 },
                                 {
                                     "key": "to",
                                     "value": "2026-12-30",
-                                    "description": "Latest report date (inclusive). Must be a valid date in the format Y-m-d. Must be a date after or equal to 2000-01-01.",
+                                    "description": "Latest report date (inclusive). Must be a valid date in the format Y-m-d. Must be a date after or equal to 1900-01-01.",
                                     "disabled": false
                                 },
                                 {
@@ -1207,7 +1210,7 @@
                                 }
                             ],
                             "code": 200,
-                            "body": "{\"data\":[{\"id\":82,\"price\":56.76,\"srp_price\":43,\"flagged\":true,\"reported_at\":\"2026-12-28T11:55:00Z\",\"commodity\":{\"id\":1,\"name\":\"Well-milled rice\",\"category\":\"Rice\",\"unit\":\"kg\",\"created_at\":\"2026-12-30T06:33:01Z\",\"updated_at\":\"2026-12-30T06:33:01Z\"},\"market\":{\"id\":1,\"name\":\"Selected NCR wet markets\",\"city\":\"Metro Manila\",\"region\":\"NCR\",\"created_at\":\"2026-12-30T06:33:01Z\",\"updated_at\":\"2026-12-30T06:33:01Z\"},\"user_id\":2,\"hidden_at\":null,\"created_at\":\"2026-12-28T11:55:00Z\"}],\"meta\":{\"page\":1,\"per_page\":20,\"total\":1}}",
+                            "body": "{\"data\":[{\"id\":82,\"price\":56.76,\"srp_price\":43,\"flagged\":true,\"reported_at\":\"2026-12-28T11:55:00Z\",\"commodity\":{\"id\":1,\"name\":\"Well-milled rice\",\"category\":\"Rice\",\"unit\":\"kg\",\"created_at\":\"2026-12-30T06:42:23Z\",\"updated_at\":\"2026-12-30T06:42:23Z\"},\"market\":{\"id\":1,\"name\":\"Selected NCR wet markets\",\"city\":\"Metro Manila\",\"region\":\"NCR\",\"created_at\":\"2026-12-30T06:42:23Z\",\"updated_at\":\"2026-12-30T06:42:23Z\"},\"user_id\":2,\"hidden_at\":null,\"created_at\":\"2026-12-28T11:55:00Z\"}],\"meta\":{\"page\":1,\"per_page\":20,\"total\":1}}",
                             "name": ""
                         }
                     ]
@@ -1271,7 +1274,7 @@
                                 }
                             ],
                             "code": 200,
-                            "body": "{\"data\":{\"id\":1,\"price\":49.02,\"srp_price\":43,\"flagged\":false,\"reported_at\":\"2026-12-01T13:17:00Z\",\"commodity\":{\"id\":1,\"name\":\"Well-milled rice\",\"category\":\"Rice\",\"unit\":\"kg\",\"created_at\":\"2026-12-30T06:33:01Z\",\"updated_at\":\"2026-12-30T06:33:01Z\"},\"market\":{\"id\":1,\"name\":\"Selected NCR wet markets\",\"city\":\"Metro Manila\",\"region\":\"NCR\",\"created_at\":\"2026-12-30T06:33:01Z\",\"updated_at\":\"2026-12-30T06:33:01Z\"},\"user_id\":2,\"hidden_at\":null,\"created_at\":\"2026-12-01T13:17:00Z\"}}",
+                            "body": "{\"data\":{\"id\":1,\"price\":49.02,\"srp_price\":43,\"flagged\":false,\"reported_at\":\"2026-12-01T13:17:00Z\",\"commodity\":{\"id\":1,\"name\":\"Well-milled rice\",\"category\":\"Rice\",\"unit\":\"kg\",\"created_at\":\"2026-12-30T06:42:23Z\",\"updated_at\":\"2026-12-30T06:42:23Z\"},\"market\":{\"id\":1,\"name\":\"Selected NCR wet markets\",\"city\":\"Metro Manila\",\"region\":\"NCR\",\"created_at\":\"2026-12-30T06:42:23Z\",\"updated_at\":\"2026-12-30T06:42:23Z\"},\"user_id\":2,\"hidden_at\":null,\"created_at\":\"2026-12-01T13:17:00Z\"}}",
                             "name": ""
                         }
                     ]
@@ -1298,7 +1301,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"commodity_id\":1,\"market_id\":1,\"price\":52.5,\"reported_at\":\"2026-12-30T05:33:01Z\"}"
+                            "raw": "{\"commodity_id\":1,\"market_id\":1,\"price\":52.5,\"reported_at\":\"2026-12-30T05:42:24Z\"}"
                         },
                         "description": "Requires a verified email. `reported_at` defaults to now and cannot be in the future.\nReports more than 30% above the SRP in effect at `reported_at` come back with `flagged: true`.\nLimited to 10 reports a minute and 200 a day per user."
                     },

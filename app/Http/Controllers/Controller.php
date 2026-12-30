@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Closure;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -23,8 +24,12 @@ abstract class Controller
     protected function validateList(Request $request, string ...$filters): void
     {
         $request->validate([
-            'page' => ['nullable', 'integer', 'between:1,'.self::MAX_PAGE],
-            'per_page' => ['nullable', 'integer'],
+            // Other bad values fall back to the first page.
+            'page' => [function (string $attribute, mixed $value, Closure $fail) {
+                if (filter_var($value, FILTER_VALIDATE_INT) > self::MAX_PAGE) {
+                    $fail('The page may not be greater than '.self::MAX_PAGE.'.');
+                }
+            }],
             ...array_fill_keys($filters, ['nullable', 'string', 'max:255']),
         ]);
     }
