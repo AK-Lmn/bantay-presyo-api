@@ -16,7 +16,7 @@ class StoreSrpRequest extends FormRequest
             'commodity_id' => ['required', 'integer', 'exists:commodities,id'],
             'price' => ['required', 'numeric', 'gt:0', 'max:100000', 'decimal:0,2'],
             'effective_date' => [
-                'required', 'date_format:Y-m-d',
+                'required', 'date_format:Y-m-d', EarliestDate::RULE,
                 Rule::unique('srps')->where('commodity_id', $this->input('commodity_id')),
             ],
         ];

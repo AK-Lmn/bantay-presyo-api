@@ -11,6 +11,9 @@ use App\Http\Controllers\Api\V1\SrpController;
 use App\Http\Controllers\Api\V1\StatsController;
 use Illuminate\Support\Facades\Route;
 
+// Anything longer than 18 digits would overflow a Postgres bigint.
+Route::patterns(array_fill_keys(['commodity', 'market', 'srp', 'priceReport'], '[0-9]{1,18}'));
+
 Route::prefix('v1')->group(function () {
     Route::prefix('auth')->group(function () {
         Route::middleware('throttle:auth')->group(function () {
@@ -25,7 +28,7 @@ Route::prefix('v1')->group(function () {
             ->name('verification.verify');
 
         Route::middleware('auth:sanctum')->group(function () {
-            Route::post('logout', [AuthController::class, 'logout']);
+            Route::post('logout', [AuthController::class, 'logout'])->middleware('throttle:60,1');
             Route::post('email/verification-notification', [EmailVerificationController::class, 'resend'])
                 ->middleware('throttle:6,1');
         });

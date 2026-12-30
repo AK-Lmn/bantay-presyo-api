@@ -27,6 +27,8 @@ class CommodityController extends Controller
     #[QueryParam('per_page', 'integer', 'Max 100.', required: false, example: 20)]
     public function index(Request $request): JsonResponse
     {
+        $this->validateList($request, 'category', 'q');
+
         $commodities = Commodity::query()
             ->when($request->filled('category'), fn ($query) => $query->where('category', $request->string('category')))
             ->when($request->filled('q'), fn ($query) => $query->whereLike('name', '%'.$request->string('q').'%'))

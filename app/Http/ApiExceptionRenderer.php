@@ -3,6 +3,7 @@
 namespace App\Http;
 
 use Illuminate\Auth\AuthenticationException;
+use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
@@ -31,6 +32,11 @@ class ApiExceptionRenderer
 
         if ($e instanceof AuthenticationException) {
             return self::error(401, ...self::HTTP_ERRORS[401]);
+        }
+
+        // Validation checks uniqueness first, so this means another request won the race.
+        if ($e instanceof UniqueConstraintViolationException) {
+            return self::error(409, ...self::HTTP_ERRORS[409]);
         }
 
         if ($e instanceof HttpExceptionInterface) {

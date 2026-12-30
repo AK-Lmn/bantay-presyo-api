@@ -54,6 +54,9 @@ return [
 
     'url' => env('APP_URL', 'http://localhost'),
 
+    // Comma-separated proxy IPs, or * when the app is only reachable through a proxy.
+    'trusted_proxies' => env('TRUSTED_PROXIES'),
+
     // Password reset links in emails point here.
     'frontend_url' => env('FRONTEND_URL', 'http://localhost:3000'),
 

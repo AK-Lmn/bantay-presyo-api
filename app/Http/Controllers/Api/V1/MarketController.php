@@ -22,6 +22,8 @@ class MarketController extends Controller
     #[QueryParam('per_page', 'integer', 'Max 100.', required: false, example: 20)]
     public function index(Request $request): JsonResponse
     {
+        $this->validateList($request, 'city', 'region');
+
         $markets = Market::query()
             ->when($request->filled('city'), fn ($query) => $query->where('city', $request->string('city')))
             ->when($request->filled('region'), fn ($query) => $query->where('region', $request->string('region')))

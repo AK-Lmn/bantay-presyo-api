@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Http\Controllers\Controller;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -15,9 +16,9 @@ class ListPriceReportsRequest extends FormRequest
         return [
             'commodity_id' => ['sometimes', 'integer'],
             'market_id' => ['sometimes', 'integer'],
-            'from' => ['sometimes', 'date_format:Y-m-d'],
-            'to' => ['sometimes', 'date_format:Y-m-d', Rule::when($this->filled('from'), 'after_or_equal:from')],
-            'page' => ['sometimes', 'integer', 'min:1'],
+            'from' => ['sometimes', 'date_format:Y-m-d', EarliestDate::RULE],
+            'to' => ['sometimes', 'date_format:Y-m-d', EarliestDate::RULE, Rule::when($this->filled('from'), 'after_or_equal:from')],
+            'page' => ['sometimes', 'integer', 'between:1,'.Controller::MAX_PAGE],
             'per_page' => ['sometimes', 'integer', 'min:1', 'max:100'],
             'flagged' => ['sometimes', 'boolean'],
             'include_hidden' => ['sometimes', 'boolean'],

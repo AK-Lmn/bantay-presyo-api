@@ -14,6 +14,21 @@ abstract class Controller
 
     protected const MAX_PER_PAGE = 100;
 
+    /** Keeps the offset within a Postgres bigint. */
+    public const MAX_PAGE = 1_000_000;
+
+    /**
+     * Query parameters of the list endpoints that have no form request of their own.
+     */
+    protected function validateList(Request $request, string ...$filters): void
+    {
+        $request->validate([
+            'page' => ['nullable', 'integer', 'between:1,'.self::MAX_PAGE],
+            'per_page' => ['nullable', 'integer'],
+            ...array_fill_keys($filters, ['nullable', 'string', 'max:255']),
+        ]);
+    }
+
     protected function perPage(Request $request): int
     {
         $perPage = $request->integer('per_page', self::DEFAULT_PER_PAGE);

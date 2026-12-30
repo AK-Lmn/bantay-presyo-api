@@ -54,6 +54,10 @@ class SrpCsvImporter
      */
     private function parse(string $path, ?string $defaultEffectiveDate): array
     {
+        if (! mb_check_encoding((string) file_get_contents($path), 'UTF-8')) {
+            throw ValidationException::withMessages(['file' => 'The file must be saved as UTF-8.']);
+        }
+
         $handle = fopen($path, 'r');
 
         if ($handle === false) {
@@ -207,7 +211,7 @@ class SrpCsvImporter
 
         $date = Carbon::canBeCreatedFromFormat($raw, 'Y-m-d') ? Carbon::createFromFormat('Y-m-d', $raw) : null;
 
-        if ($date === null || $date->format('Y-m-d') !== $raw) {
+        if ($date === null || $date->format('Y-m-d') !== $raw || $date->year < 2000) {
             $error = "invalid effective_date \"{$raw}\", expected YYYY-MM-DD.";
 
             return null;
