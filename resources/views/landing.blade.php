@@ -4,6 +4,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Bantay Presyo API</title>
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <style>
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
         :root {
@@ -52,7 +55,7 @@
             justify-content: space-between;
             border-bottom: 1px solid var(--border);
         }
-        .brand { font-weight: 600; font-size: 16px; letter-spacing: -0.01em; color: var(--text); text-decoration: none; }
+        .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 16px; letter-spacing: -0.01em; color: var(--text); text-decoration: none; }
         nav { display: flex; gap: 24px; align-items: center; }
         nav a { color: var(--muted); text-decoration: none; font-size: 14px; transition: color 150ms ease; }
         nav a:hover { color: var(--text); }
@@ -254,6 +257,8 @@
         footer a { color: var(--muted); text-decoration: none; transition: color 150ms ease; }
         footer a:hover { color: var(--text); }
         @media (max-width: 640px) {
+            header { gap: 12px; }
+            nav { gap: 14px; }
             .stats { grid-template-columns: 1fr; }
             .hide-sm { display: none; }
             th, td { padding: 12px 14px; }
@@ -267,7 +272,7 @@
 <body>
     <div id="fetch-bar" aria-hidden="true"></div>
     <header>
-        <a href="/" class="brand">Bantay Presyo</a>
+        <a href="/" class="brand"><img src="/favicon.svg" alt="" width="28" height="28">Bantay Presyo</a>
         <nav>
             <a href="/docs">Docs</a>
             <a href="/docs.openapi">OpenAPI</a>
