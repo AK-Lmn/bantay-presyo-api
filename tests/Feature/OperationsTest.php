@@ -103,3 +103,15 @@ it('trusts forwarded client addresses only from configured proxies', function (?
     $this->get('/ip', ['X-Forwarded-For' => '203.0.113.9'])->assertContent($ip);
 })->with([[null, '127.0.0.1'], ['*', '203.0.113.9'], ['10.0.0.1, 127.0.0.1', '203.0.113.9'], ['10.0.0.1', '127.0.0.1']])
     ->after(fn () => TrustProxies::flushState());
+
+it('shows the logo on the landing page and ships every icon it links to', function () {
+    $this->get('/')
+        ->assertOk()
+        ->assertSee('<img src="/favicon.svg"', false)
+        ->assertSee('<link rel="icon" href="/favicon.ico"', false)
+        ->assertSee('<link rel="apple-touch-icon" href="/apple-touch-icon.png"', false);
+
+    foreach (['favicon.ico', 'favicon.svg', 'apple-touch-icon.png'] as $icon) {
+        expect(filesize(public_path($icon)))->toBeGreaterThan(0);
+    }
+});
